@@ -1,0 +1,582 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email_verified == true && request.auth.token.email == 'vishwanathnathrd@gmail.com')
+      );
+    }
+
+    function isValidTrade(t) {
+      return t in ['Electrician', 'Plumber', 'Painter', 'Mason', 'Helper'];
+    }
+
+    function isValidLang(l) {
+      return l in ['en-IN', 'hi-IN', 'kn-IN', 'ta-IN', 'te-IN', 'mr-IN'];
+    }
+
+    // Validation Blueprints
+    function isValidUserAccount(data) {
+      return data.keys().hasAll([
+        'uid', 'email', 'displayName', 'role', 'passportCode', 'preferredLanguage', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'email', 'displayName', 'role', 'passportCode', 'preferredLanguage', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && data.email is string && data.email.size() > 2 && data.email.size() <= 200
+      && data.displayName is string && data.displayName.size() > 0 && data.displayName.size() <= 100
+      && data.role in ['worker', 'employer']
+      && data.passportCode is string && data.passportCode.size() >= 3 && data.passportCode.size() <= 24
+      && data.passportCode.matches('^[a-zA-Z0-9_\\-#]+$')
+      && isValidLang(data.preferredLanguage)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkerPassport(data) {
+      return data.keys().hasAll([
+        'ownerUid', 'name', 'passportCode', 'trade', 'area', 'experience',
+        'rating', 'verifiedJobs', 'totalVerifiedEarnings', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerUid', 'name', 'passportCode', 'trade', 'area', 'experience',
+        'rating', 'verifiedJobs', 'totalVerifiedEarnings', 'updatedAt'
+      ])
+      && isValidId(data.ownerUid)
+      && data.ownerUid == request.auth.uid
+      && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+      && data.passportCode is string && data.passportCode.size() >= 3 && data.passportCode.size() <= 24
+      && isValidTrade(data.trade)
+      && data.area is string && data.area.size() > 0 && data.area.size() <= 100
+      && data.experience is string && data.experience.size() > 0 && data.experience.size() <= 40
+      && data.rating is number && data.rating >= 0 && data.rating <= 5
+      && data.verifiedJobs is number && data.verifiedJobs >= 0 && data.verifiedJobs <= 10000
+      && data.totalVerifiedEarnings is number && data.totalVerifiedEarnings >= 0 && data.totalVerifiedEarnings <= 100000000
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkPhoto(data) {
+      return data.keys().hasAll([
+        'ownerUid', 'title', 'location', 'trade', 'confidence', 'notes',
+        'safetyScore', 'verifiedBadge', 'svgType', 'photoSource', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerUid', 'title', 'location', 'trade', 'confidence', 'notes',
+        'safetyScore', 'verifiedBadge', 'svgType', 'photoSource', 'createdAt'
+      ])
+      && isValidId(data.ownerUid)
+      && data.ownerUid == request.auth.uid
+      && data.title is string && data.title.size() > 0 && data.title.size() <= 120
+      && data.location is string && data.location.size() > 0 && data.location.size() <= 120
+      && isValidTrade(data.trade)
+      && data.confidence is string && data.confidence.size() > 0 && data.confidence.size() <= 160
+      && data.notes is string && data.notes.size() > 0 && data.notes.size() <= 300
+      && data.safetyScore is number && data.safetyScore >= 0 && data.safetyScore <= 100
+      && data.verifiedBadge is string && data.verifiedBadge.size() > 0 && data.verifiedBadge.size() <= 80
+      && data.svgType in ['db', 'fan', 'switch', 'led']
+      && data.photoSource in ['gemini-vision', 'sample', 'local-fallback']
+      && data.createdAt is timestamp;
+    }
+
+    function isValidWorkHistory(data) {
+      return data.keys().hasAll([
+        'ownerUid', 'jobId', 'jobTitle', 'employerName', 'area', 'city',
+        'trade', 'dateLabel', 'duration', 'lockedDailyPay', 'totalEarnings', 'paymentStatus', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerUid', 'jobId', 'jobTitle', 'employerName', 'area', 'city',
+        'trade', 'dateLabel', 'duration', 'lockedDailyPay', 'totalEarnings', 'paymentStatus',
+        'upiReceiptId', 'employerRating', 'employerReview', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.ownerUid)
+      && data.ownerUid == request.auth.uid
+      && isValidId(data.jobId)
+      && data.jobTitle is string && data.jobTitle.size() > 0 && data.jobTitle.size() <= 120
+      && data.employerName is string && data.employerName.size() > 0 && data.employerName.size() <= 80
+      && data.area is string && data.area.size() > 0 && data.area.size() <= 80
+      && data.city is string && data.city.size() > 0 && data.city.size() <= 60
+      && isValidTrade(data.trade)
+      && data.dateLabel is string && data.dateLabel.size() > 0 && data.dateLabel.size() <= 40
+      && data.duration is string && data.duration.size() > 0 && data.duration.size() <= 40
+      && data.lockedDailyPay is number && data.lockedDailyPay > 0 && data.lockedDailyPay <= 50000
+      && data.totalEarnings is number && data.totalEarnings >= 0 && data.totalEarnings <= 5000000
+      && data.paymentStatus in ['Paid via UPI', 'Wage Locked']
+      && (!('upiReceiptId' in data) || (data.upiReceiptId is string && data.upiReceiptId.size() <= 64))
+      && (!('employerRating' in data) || (data.employerRating is number && data.employerRating >= 1 && data.employerRating <= 5))
+      && (!('employerReview' in data) || (data.employerReview is string && data.employerReview.size() <= 240))
+      && data.createdAt is timestamp
+      && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidPublicPassport(data) {
+      return data.keys().hasAll([
+        'passportCode', 'ownerUid', 'name', 'trade', 'area', 'experience',
+        'rating', 'verifiedJobs', 'totalVerifiedEarnings', 'verifiedPhotosCount', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'passportCode', 'ownerUid', 'name', 'trade', 'area', 'experience',
+        'rating', 'verifiedJobs', 'totalVerifiedEarnings', 'verifiedPhotosCount', 'topBadge', 'updatedAt'
+      ])
+      && isValidId(data.passportCode)
+      && isValidId(data.ownerUid)
+      && data.ownerUid == request.auth.uid
+      && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+      && isValidTrade(data.trade)
+      && data.area is string && data.area.size() > 0 && data.area.size() <= 100
+      && data.experience is string && data.experience.size() > 0 && data.experience.size() <= 40
+      && data.rating is number && data.rating >= 0 && data.rating <= 5
+      && data.verifiedJobs is number && data.verifiedJobs >= 0 && data.verifiedJobs <= 10000
+      && data.totalVerifiedEarnings is number && data.totalVerifiedEarnings >= 0 && data.totalVerifiedEarnings <= 100000000
+      && data.verifiedPhotosCount is number && data.verifiedPhotosCount >= 0 && data.verifiedPhotosCount <= 500
+      && (!('topBadge' in data) || (data.topBadge is string && data.topBadge.size() <= 80))
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidJobPost(data) {
+      return data.keys().hasAll([
+        'id', 'ownerUid', 'title', 'trade', 'city', 'area', 'lat', 'lng', 'pay', 'payLabel',
+        'marketRate', 'wageStatus', 'isFair', 'timing', 'duration', 'crewSize', 'subMode',
+        'verificationTag', 'asksAdvanceFee', 'status', 'employerName', 'employerVerified',
+        'employerRating', 'employerJobsPosted', 'employerMemberSince', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'ownerUid', 'title', 'trade', 'city', 'area', 'lat', 'lng', 'pay', 'payLabel',
+        'marketRate', 'wageStatus', 'isFair', 'timing', 'duration', 'crewSize', 'subMode',
+        'verificationTag', 'asksAdvanceFee', 'status', 'wageLocked', 'lockedPay',
+        'employerAttemptedPayChange', 'employerName', 'employerVerified', 'employerRating',
+        'employerJobsPosted', 'employerMemberSince', 'employerPhone', 'employerPhoneTel',
+        'employerVerificationMethod', 'employerDocVerified', 'employerDocLabel',
+        'employerTrustScore', 'employerDisputeCount',
+        'acceptedWorkerUid', 'acceptedWorkerName', 'acceptedWorkerPassport', 'acceptedWorkerRating', 'acceptedAtLabel',
+        'siteCheckInStatus', 'siteCheckInOtp', 'siteCheckInTime', 'siteCheckInDistanceM',
+        'upiPaymentStatus', 'upiTxnId', 'upiAmountPaid', 'upiPaidAt',
+        'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id)
+      && isValidId(data.ownerUid)
+      && data.title is string && data.title.size() > 0 && data.title.size() <= 120
+      && isValidTrade(data.trade)
+      && data.city is string && data.city.size() > 0 && data.city.size() <= 60
+      && data.area is string && data.area.size() > 0 && data.area.size() <= 80
+      && data.lat is number && data.lat >= -90 && data.lat <= 90
+      && data.lng is number && data.lng >= -180 && data.lng <= 180
+      && data.pay is number && data.pay > 0 && data.pay <= 50000
+      && data.payLabel is string && data.payLabel.size() > 0 && data.payLabel.size() <= 40
+      && data.marketRate is string && data.marketRate.size() > 0 && data.marketRate.size() <= 60
+      && data.wageStatus in ['Fair rate', 'Below market']
+      && data.isFair is bool
+      && data.timing is string && data.timing.size() > 0 && data.timing.size() <= 60
+      && data.duration is string && data.duration.size() > 0 && data.duration.size() <= 40
+      && data.crewSize is number && data.crewSize >= 1 && data.crewSize <= 50
+      && data.subMode in ['homeowner', 'contractor']
+      && data.verificationTag is string && data.verificationTag.size() > 0 && data.verificationTag.size() <= 80
+      && data.asksAdvanceFee is bool
+      && data.status in ['Open', 'Accepted', 'Reported', 'Banned']
+      && (!('wageLocked' in data) || data.wageLocked is bool)
+      && (!('lockedPay' in data) || (data.lockedPay is number && data.lockedPay > 0 && data.lockedPay <= 50000))
+      && (!('employerAttemptedPayChange' in data) || (data.employerAttemptedPayChange is number && data.employerAttemptedPayChange >= 0 && data.employerAttemptedPayChange <= 50000))
+      && data.employerName is string && data.employerName.size() > 0 && data.employerName.size() <= 80
+      && data.employerVerified is bool
+      && data.employerRating is number && data.employerRating >= 0 && data.employerRating <= 5
+      && data.employerJobsPosted is number && data.employerJobsPosted >= 0 && data.employerJobsPosted <= 10000
+      && data.employerMemberSince is string && data.employerMemberSince.size() > 0 && data.employerMemberSince.size() <= 40
+      && (!('employerPhone' in data) || (data.employerPhone is string && data.employerPhone.size() <= 32))
+      && (!('employerPhoneTel' in data) || (data.employerPhoneTel is string && data.employerPhoneTel.size() <= 32))
+      && (!('employerVerificationMethod' in data) || (data.employerVerificationMethod is string && data.employerVerificationMethod.size() <= 120))
+      && (!('employerDocVerified' in data) || data.employerDocVerified is bool)
+      && (!('employerDocLabel' in data) || (data.employerDocLabel is string && data.employerDocLabel.size() <= 120))
+      && (!('employerTrustScore' in data) || (data.employerTrustScore is number && data.employerTrustScore >= 0 && data.employerTrustScore <= 100))
+      && (!('employerDisputeCount' in data) || (data.employerDisputeCount is number && data.employerDisputeCount >= 0 && data.employerDisputeCount <= 1000))
+      && (!('acceptedWorkerUid' in data) || isValidId(data.acceptedWorkerUid))
+      && (!('acceptedWorkerName' in data) || (data.acceptedWorkerName is string && data.acceptedWorkerName.size() <= 80))
+      && (!('acceptedWorkerPassport' in data) || (data.acceptedWorkerPassport is string && data.acceptedWorkerPassport.size() <= 24))
+      && (!('acceptedWorkerRating' in data) || (data.acceptedWorkerRating is number && data.acceptedWorkerRating >= 0 && data.acceptedWorkerRating <= 5))
+      && (!('acceptedAtLabel' in data) || (data.acceptedAtLabel is string && data.acceptedAtLabel.size() <= 40))
+      && (!('siteCheckInStatus' in data) || data.siteCheckInStatus in ['Pending', 'Checked-In', 'Verified'])
+      && (!('siteCheckInOtp' in data) || (data.siteCheckInOtp is string && data.siteCheckInOtp.size() <= 12))
+      && (!('siteCheckInTime' in data) || (data.siteCheckInTime is string && data.siteCheckInTime.size() <= 40))
+      && (!('siteCheckInDistanceM' in data) || (data.siteCheckInDistanceM is number && data.siteCheckInDistanceM >= 0 && data.siteCheckInDistanceM <= 100000))
+      && (!('upiPaymentStatus' in data) || data.upiPaymentStatus in ['Unpaid', 'Paid'])
+      && (!('upiTxnId' in data) || (data.upiTxnId is string && data.upiTxnId.size() <= 64))
+      && (!('upiAmountPaid' in data) || (data.upiAmountPaid is number && data.upiAmountPaid >= 0 && data.upiAmountPaid <= 5000000))
+      && (!('upiPaidAt' in data) || (data.upiPaidAt is string && data.upiPaidAt.size() <= 40))
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidJobMessage(data, jobId) {
+      return data.keys().hasAll([
+        'jobId', 'senderUid', 'senderName', 'senderRole', 'originalText', 'sourceLang', 'translations', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'jobId', 'senderUid', 'senderName', 'senderRole', 'originalText', 'sourceLang', 'translations', 'createdAt'
+      ])
+      && data.jobId == jobId
+      && isValidId(data.senderUid)
+      && data.senderUid == request.auth.uid
+      && data.senderName is string && data.senderName.size() > 0 && data.senderName.size() <= 80
+      && data.senderRole in ['worker', 'employer']
+      && data.originalText is string && data.originalText.size() > 0 && data.originalText.size() <= 600
+      && isValidLang(data.sourceLang)
+      && data.translations is map
+      && data.translations.keys().hasOnly(['en-IN', 'hi-IN', 'kn-IN', 'ta-IN', 'te-IN', 'mr-IN'])
+      && data.createdAt is timestamp;
+    }
+
+    function isValidComplaint(data) {
+      return data.keys().hasAll([
+        'reporterUid', 'jobId', 'jobTitle', 'employerName', 'reason', 'lockedPay', 'resolution', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'reporterUid', 'jobId', 'jobTitle', 'employerName', 'reason', 'lockedPay',
+        'attemptedPay', 'evidencePhotoName', 'evidenceVoiceLabel', 'resolution', 'createdAt'
+      ])
+      && isValidId(data.reporterUid)
+      && data.reporterUid == request.auth.uid
+      && isValidId(data.jobId)
+      && data.jobTitle is string && data.jobTitle.size() > 0 && data.jobTitle.size() <= 120
+      && data.employerName is string && data.employerName.size() > 0 && data.employerName.size() <= 80
+      && data.reason is string && data.reason.size() > 0 && data.reason.size() <= 300
+      && data.lockedPay is number && data.lockedPay > 0 && data.lockedPay <= 50000
+      && (!('attemptedPay' in data) || (data.attemptedPay is number && data.attemptedPay >= 0 && data.attemptedPay <= 50000))
+      && (!('evidencePhotoName' in data) || (data.evidencePhotoName is string && data.evidencePhotoName.size() <= 120))
+      && (!('evidenceVoiceLabel' in data) || (data.evidenceVoiceLabel is string && data.evidenceVoiceLabel.size() <= 120))
+      && data.resolution == 'Employer Account Banned'
+      && data.createdAt is timestamp;
+    }
+
+    function isValidBannedEmployer(data, employerKey) {
+      return data.keys().hasAll([
+        'employerKey', 'employerName', 'reason', 'reportedByUid', 'jobId', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'employerKey', 'employerName', 'reason', 'reportedByUid', 'jobId', 'createdAt'
+      ])
+      && isValidId(data.employerKey)
+      && data.employerKey == employerKey
+      && data.employerName is string && data.employerName.size() > 0 && data.employerName.size() <= 80
+      && data.reason is string && data.reason.size() > 0 && data.reason.size() <= 300
+      && isValidId(data.reportedByUid)
+      && data.reportedByUid == request.auth.uid
+      && isValidId(data.jobId)
+      && data.createdAt is timestamp;
+    }
+
+    function isValidJobInvite(data) {
+      return data.keys().hasAll([
+        'jobId', 'jobTitle', 'trade', 'employerUid', 'employerName',
+        'workerId', 'workerName', 'workerPassportCode', 'area', 'city',
+        'lockedPay', 'timing', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'jobId', 'jobTitle', 'trade', 'employerUid', 'employerName',
+        'workerId', 'workerName', 'workerPassportCode', 'area', 'city',
+        'lockedPay', 'timing', 'status', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.jobId)
+      && data.jobTitle is string && data.jobTitle.size() > 0 && data.jobTitle.size() <= 120
+      && isValidTrade(data.trade)
+      && isValidId(data.employerUid)
+      && data.employerName is string && data.employerName.size() > 0 && data.employerName.size() <= 80
+      && isValidId(data.workerId)
+      && data.workerName is string && data.workerName.size() > 0 && data.workerName.size() <= 80
+      && data.workerPassportCode is string && data.workerPassportCode.size() >= 3 && data.workerPassportCode.size() <= 24
+      && data.area is string && data.area.size() > 0 && data.area.size() <= 80
+      && data.city is string && data.city.size() > 0 && data.city.size() <= 60
+      && data.lockedPay is number && data.lockedPay > 0 && data.lockedPay <= 50000
+      && data.timing is string && data.timing.size() > 0 && data.timing.size() <= 60
+      && data.status in ['Pending', 'Accepted', 'Declined']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    // Startup connection check document
+    match /test/connection {
+      allow get: if true;
+      allow write: if false;
+    }
+
+    // Bootstrapped admins lookup collection
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list, write: if false;
+    }
+
+    // Private User Accounts (strict PII isolation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isEmailVerified() && isOwner(userId)
+        && isValidUserAccount(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isEmailVerified() && isValidUserAccount(incoming())
+        && (isOwner(userId) || isAdmin())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'passportCode', 'preferredLanguage', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Worker Skill Passports + Subcollections
+    match /workers/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isEmailVerified() && isOwner(userId)
+        && isValidWorkerPassport(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isEmailVerified() && isValidWorkerPassport(incoming())
+        && (isOwner(userId) || isAdmin())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'passportCode', 'trade', 'area', 'experience', 'rating', 'verifiedJobs', 'totalVerifiedEarnings', 'updatedAt'
+        ]);
+      allow delete: if isAdmin();
+
+      match /workPhotos/{photoId} {
+        allow get: if isValidId(userId) && isValidId(photoId) && (isOwner(userId) || isAdmin())
+          && exists(/databases/$(database)/documents/workers/$(userId));
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin())
+          && exists(/databases/$(database)/documents/workers/$(userId));
+        allow create: if isValidId(userId) && isValidId(photoId) && isEmailVerified() && isOwner(userId)
+          && exists(/databases/$(database)/documents/workers/$(userId))
+          && isValidWorkPhoto(incoming())
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(photoId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /workHistory/{historyId} {
+        allow get: if isValidId(userId) && isValidId(historyId) && (isOwner(userId) || isAdmin())
+          && exists(/databases/$(database)/documents/workers/$(userId));
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin())
+          && exists(/databases/$(database)/documents/workers/$(userId));
+        allow create: if isValidId(userId) && isValidId(historyId) && isEmailVerified() && isOwner(userId)
+          && exists(/databases/$(database)/documents/workers/$(userId))
+          && isValidWorkHistory(incoming())
+          && incoming().createdAt == request.time;
+        allow update: if isValidId(userId) && isValidId(historyId) && isEmailVerified()
+          && isValidWorkHistory(incoming())
+          && (isOwner(userId) || isAdmin())
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().jobId == existing().jobId
+          && incoming().lockedDailyPay == existing().lockedDailyPay
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'upiReceiptId', 'employerRating', 'employerReview', 'updatedAt']);
+        allow delete: if isAdmin();
+      }
+    }
+
+    // Non-PII Shareable QR Skill Passports (single-doc QR inspection, no list scraping)
+    match /publicPassports/{passportCode} {
+      allow get: if isValidId(passportCode);
+      allow list: if isAdmin();
+      allow create: if isValidId(passportCode) && isEmailVerified()
+        && isValidPublicPassport(incoming())
+        && incoming().passportCode == passportCode
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(passportCode) && isEmailVerified()
+        && isValidPublicPassport(incoming())
+        && (existing().ownerUid == request.auth.uid || isAdmin())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().passportCode == existing().passportCode
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'trade', 'area', 'experience', 'rating', 'verifiedJobs',
+          'totalVerifiedEarnings', 'verifiedPhotosCount', 'topBadge', 'updatedAt'
+        ]);
+      allow delete: if isAdmin();
+    }
+
+    // Shared Jobs Pool + Wage Lock + Check-In + UPI Receipt + Translated Chat
+    match /jobs/{jobId} {
+      allow get: if isValidId(jobId) && isSignedIn();
+      allow list: if isSignedIn() && resource.data.status in ['Open', 'Accepted', 'Reported', 'Banned'];
+      allow create: if isValidId(jobId) && isEmailVerified()
+        && isValidJobPost(incoming())
+        && incoming().id == jobId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'Open'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(jobId) && isEmailVerified() && isValidJobPost(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          // Action 1: Worker accepts open job & locks daily wage
+          (
+            existing().status == 'Open'
+            && incoming().status == 'Accepted'
+            && incoming().wageLocked == true
+            && incoming().lockedPay == existing().pay
+            && incoming().pay == existing().pay
+            && incoming().acceptedWorkerUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'wageLocked', 'lockedPay',
+              'acceptedWorkerUid', 'acceptedWorkerName', 'acceptedWorkerPassport',
+              'acceptedWorkerRating', 'acceptedAtLabel', 'updatedAt'
+            ])
+          ) ||
+          // Action 2: Accepted worker submits site GPS/OTP check-in
+          (
+            existing().status == 'Accepted'
+            && existing().acceptedWorkerUid == request.auth.uid
+            && incoming().status == 'Accepted'
+            && incoming().lockedPay == existing().lockedPay
+            && incoming().siteCheckInStatus == 'Checked-In'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'siteCheckInStatus', 'siteCheckInOtp', 'siteCheckInTime', 'siteCheckInDistanceM', 'updatedAt'
+            ])
+          ) ||
+          // Action 3: Job owner verifies worker attendance check-in
+          (
+            existing().status == 'Accepted'
+            && existing().ownerUid == request.auth.uid
+            && incoming().status == 'Accepted'
+            && incoming().lockedPay == existing().lockedPay
+            && incoming().siteCheckInStatus == 'Verified'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['siteCheckInStatus', 'updatedAt'])
+          ) ||
+          // Action 4: Job owner marks locked wage paid & records UPI receipt
+          (
+            existing().status == 'Accepted'
+            && existing().ownerUid == request.auth.uid
+            && incoming().status == 'Accepted'
+            && incoming().lockedPay == existing().lockedPay
+            && incoming().upiPaymentStatus == 'Paid'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'upiPaymentStatus', 'upiTxnId', 'upiAmountPaid', 'upiPaidAt', 'updatedAt'
+            ])
+          ) ||
+          // Action 5: Record attempted wage change alert (lockedPay cannot be lowered)
+          (
+            existing().status == 'Accepted'
+            && existing().ownerUid == request.auth.uid
+            && incoming().status == 'Accepted'
+            && incoming().lockedPay == existing().lockedPay
+            && incoming().pay == existing().pay
+            && incoming().diff(existing()).affectedKeys().hasOnly(['employerAttemptedPayChange', 'updatedAt'])
+          ) ||
+          // Action 6: Report scam or ban employer account
+          (
+            existing().status != 'Banned'
+            && incoming().status in ['Reported', 'Banned']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin();
+
+      // Multilingual Job Thread Messages
+      match /messages/{messageId} {
+        allow get: if isValidId(jobId) && isValidId(messageId) && isSignedIn()
+          && exists(/databases/$(database)/documents/jobs/$(jobId));
+        allow list: if isValidId(jobId) && isSignedIn()
+          && exists(/databases/$(database)/documents/jobs/$(jobId))
+          && resource.data.jobId == jobId;
+        allow create: if isValidId(jobId) && isValidId(messageId) && isEmailVerified()
+          && exists(/databases/$(database)/documents/jobs/$(jobId))
+          && isValidJobMessage(incoming(), jobId)
+          && incoming().createdAt == request.time;
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    // Immutable Wage-Tampering Complaints
+    match /complaints/{complaintId} {
+      allow get: if isValidId(complaintId) && isSignedIn()
+        && (existing().reporterUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.reporterUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(complaintId) && isEmailVerified()
+        && isValidComplaint(incoming())
+        && exists(/databases/$(database)/documents/jobs/$(incoming().jobId))
+        && incoming().createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    // Persistent Banned Employers Blocklist
+    match /bannedEmployers/{employerKey} {
+      allow get: if isValidId(employerKey) && isSignedIn();
+      allow list: if isSignedIn() && resource.data.employerName is string;
+      allow create: if isValidId(employerKey) && isEmailVerified()
+        && isValidBannedEmployer(incoming(), employerKey)
+        && exists(/databases/$(database)/documents/jobs/$(incoming().jobId))
+        && incoming().createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    // Direct Job Invites
+    match /invites/{inviteId} {
+      allow get: if isValidId(inviteId) && isSignedIn()
+        && (existing().employerUid == request.auth.uid
+          || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && existing().workerPassportCode == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.passportCode)
+          || isAdmin());
+      allow list: if isSignedIn()
+        && (resource.data.employerUid == request.auth.uid
+          || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && resource.data.workerPassportCode == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.passportCode)
+          || isAdmin());
+      allow create: if isValidId(inviteId) && isEmailVerified()
+        && isValidJobInvite(incoming())
+        && incoming().employerUid == request.auth.uid
+        && incoming().status == 'Pending'
+        && exists(/databases/$(database)/documents/jobs/$(incoming().jobId))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(inviteId) && isEmailVerified()
+        && isValidJobInvite(incoming())
+        && (existing().employerUid == request.auth.uid
+          || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && existing().workerPassportCode == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.passportCode)
+          || isAdmin())
+        && incoming().jobId == existing().jobId
+        && incoming().employerUid == existing().employerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status == 'Pending'
+        && incoming().status in ['Accepted', 'Declined']
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+  }
+}

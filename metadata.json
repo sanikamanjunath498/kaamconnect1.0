@@ -1,0 +1,11 @@
+{
+  "name": "Remix KaamConnect",
+  "description": "Voice-first hybrid worker and employer job matching with fair-wage guardrails, verified Skill Passport, and simulated call bridge.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,1393 @@
+import { LanguageCode } from '../../types';
+
+export interface WorkerTranslations {
+  chat: {
+    gpsBannerTitle: string;
+    gpsBannerSubtitle: string;
+    allowGpsBtn: string;
+    skipBtn: string;
+    gpsActiveBadge: (label: string, radiusText: string) => string;
+    refreshJobsBtn: string;
+    voiceBadge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    voiceActiveBadge: string;
+    heroMicPrompt: string;
+    inputPlaceholder: string;
+    findBtn: string;
+    listeningLabel: string;
+    quickPromptsTitle: string;
+    listeningBanner: string;
+    tapPromptLabel: string;
+    noMatchesToast: string;
+    resultsFoundLabel: (count: number) => string;
+    viewAllMapBtn: string;
+    askAiLabel: string;
+    aiSourceGemini: string;
+    aiSourceLocal: string;
+    extractedChipsPrefix: string;
+    openMatchBtn: string;
+    viewAllJobsBtn: string;
+    voiceNotSupported: string;
+    voiceError: string;
+  };
+  jobs: {
+    title: string;
+    subtitle: (count: number, radiusText: string) => string;
+    allCityText: string;
+    withinKmText: (km: number) => string;
+    filterByTrade: string;
+    allTrades: string;
+    cityLabel: string;
+    allCities: string;
+    sortLabel: string;
+    sortDistance: string;
+    sortPayHigh: string;
+    sortFairFirst: string;
+    clearFilters: string;
+    activeFilterSummary: string;
+    noJobsWithinRadius: (radiusText: string) => string;
+    noJobsAny: string;
+    expandRadiusBtn: string;
+    resetFiltersBtn: string;
+    fairRateBadge: string;
+    belowMarketBadge: string;
+    advanceFeeRisk: string;
+    verifiedEmployer: string;
+    unverifiedEmployer: string;
+    wageLockedBadge: string;
+    teamJobBadge: (count: number) => string;
+    marketRateLabel: (rate: string) => string;
+    callBtn: string;
+    inspectTrustBtn: string;
+    acceptedStatus: string;
+    reportedStatus: string;
+    bannedStatus: string;
+  };
+  trust: {
+    backToJobs: string;
+    safetyAlertTitle: string;
+    safetyAlertSubtitle: string;
+    advanceFeeFlag: string;
+    belowMarketFlag: string;
+    unverifiedFlag: string;
+    reportListingBtn: string;
+    alreadyReported: string;
+    employerTrustTitle: string;
+    trustScoreLabel: string;
+    verifiedJobsCount: (n: number) => string;
+    memberSince: (year: string) => string;
+    verificationMethodLabel: string;
+    documentCheckLabel: string;
+    disputeHistoryLabel: string;
+    safetyChecklistTitle: string;
+    wageComparisonTitle: string;
+    offeredDailyPay: string;
+    marketBenchmark: string;
+    belowMarketWarn: string;
+    fairPayOk: string;
+    directionsTitle: string;
+    contactActionsTitle: string;
+    callDirectBtn: string;
+    simCallBtn: string;
+    acceptLockBtn: string;
+    alreadyAcceptedBtn: string;
+    blockedAcceptNote: string;
+  };
+  confirmed: {
+    backToJobs: string;
+    confirmedTitle: string;
+    confirmedSubtitle: string;
+    lockedWageBadge: (pay: number) => string;
+    passportUpdatedNote: (count: number, code: string) => string;
+    siteCheckInTitle: string;
+    siteCheckInVerified: string;
+    siteCheckInCheckedIn: (otp: string, at: string) => string;
+    siteCheckInPending: string;
+    markReachedBtn: string;
+    upiTitle: string;
+    upiPaidBadge: (txnId: string, amount: number, at: string) => string;
+    upiUnpaidNote: (amount: number) => string;
+    wageGuardrailTitle: string;
+    wageGuardrailDesc: string;
+    employerAttemptedAlert: (locked: number, attempted: number) => string;
+    simulatePayCutBtn: string;
+    fileComplaintBtn: string;
+    viewPassportBtn: string;
+    findMoreBtn: string;
+  };
+  passport: {
+    verifiedTitle: string;
+    shareBtn: string;
+    downloadQrBtn: string;
+    editNameBtn: string;
+    saveNameBtn: string;
+    cancelBtn: string;
+    verifiedJobsStat: string;
+    ratingStat: string;
+    verifiedEarningsStat: string;
+    skillsTitle: string;
+    workPhotosTitle: string;
+    uploadPhotoBtn: string;
+    aiScoreLabel: (score: number) => string;
+    inspectPhotoBtn: string;
+    workHistoryTitle: string;
+    noHistory: string;
+    employerReviewLabel: string;
+    upiReceiptLabel: (id: string) => string;
+  };
+  alerts: {
+    title: string;
+    subtitle: string;
+    invitesTitle: string;
+    noInvites: string;
+    acceptInviteBtn: string;
+    declineInviteBtn: string;
+    inviteStatusAccepted: string;
+    inviteStatusDeclined: string;
+    urgentAlertBadge: string;
+    urgentTitle: string;
+    urgentDesc: string;
+    acceptUrgentBtn: string;
+    skipBtn: string;
+    urgentAcceptedNote: string;
+    teamHiringBadge: string;
+    teamTitle: string;
+    teamDesc: string;
+    teamConfirmBtn: string;
+    teamConfirmedNote: string;
+    complaintsHistoryTitle: string;
+    noComplaints: string;
+    bannedBadge: string;
+  };
+  modals: {
+    complaintTitle: string;
+    complaintSubtitle: (employer: string, pay: number) => string;
+    reasonLabel: string;
+    reasonDefault: (locked: number, attempted?: number) => string;
+    evidencePhotoLabel: string;
+    uploadEvidenceBtn: string;
+    voiceNoteLabel: string;
+    recordVoiceBtn: string;
+    recordingBtn: string;
+    submitComplaintBtn: string;
+    cancelBtn: string;
+    bannedTitle: string;
+    bannedDesc: (employer: string) => string;
+    doneBtn: string;
+    uploadTitle: string;
+    photoTitleLabel: string;
+    photoTitleDefault: string;
+    photoLocLabel: string;
+    photoLocDefault: string;
+    tradeLabel: string;
+    selectImageLabel: string;
+    verifyWithAiBtn: string;
+    verifyingAiBtn: string;
+    inspectTitle: string;
+    shareTitle: string;
+    shareDesc: string;
+    copyLinkBtn: string;
+    copiedLinkBtn: string;
+    reportedTitle: string;
+    reportedDesc: (title: string) => string;
+    closeBtn: string;
+  };
+}
+
+export const WORKER_TRANSLATIONS: Record<LanguageCode, WorkerTranslations> = {
+  'en-IN': {
+    chat: {
+      gpsBannerTitle: 'Enable GPS for 5 km Radius on Google Maps',
+      gpsBannerSubtitle: 'Find nearby fair-rate jobs automatically, or skip and speak/type your area.',
+      allowGpsBtn: 'Allow GPS (5 km)',
+      skipBtn: 'Skip GPS',
+      gpsActiveBadge: (label, radiusText) => `Center: ${label} · ${radiusText}`,
+      refreshJobsBtn: 'Refresh',
+      voiceBadge: 'Voice-First Job Finder & AI Assistant',
+      heroTitle: 'Speak or Type to Find Fair-Pay Work',
+      heroSubtitle: 'Say your name, trade & area — or ask about fair wages, employer verification & contact numbers.',
+      voiceActiveBadge: 'Voice Guide Active',
+      heroMicPrompt: 'Tap Mic & Speak in Any Language',
+      inputPlaceholder: 'Say e.g. "I am Raju, Electrician in BTM Layout" or ask a question...',
+      findBtn: 'Ask / Find',
+      listeningLabel: 'Listening...',
+      quickPromptsTitle: 'Try One-Tap Voice Queries',
+      listeningBanner: 'Listening... speak naturally in Hindi, Kannada, Tamil, Telugu, Marathi, or English',
+      tapPromptLabel: 'Just now',
+      noMatchesToast: 'No direct job matches — AI answered your question below.',
+      resultsFoundLabel: (count) => `${count} Matching Job${count === 1 ? '' : 's'} Found`,
+      viewAllMapBtn: 'View All on Map',
+      askAiLabel: 'KaamConnect AI',
+      aiSourceGemini: 'Gemini AI',
+      aiSourceLocal: 'Instant Match',
+      extractedChipsPrefix: 'Understood:',
+      openMatchBtn: 'Inspect Top Match',
+      viewAllJobsBtn: 'View Jobs & Map',
+      voiceNotSupported: 'Browser speech recognition not supported — please type your query below.',
+      voiceError: 'Could not hear clearly. Please type or try again.',
+    },
+    jobs: {
+      title: 'Nearby Jobs & Google Map',
+      subtitle: (count, radiusText) => `${count} verified & open jobs shown (${radiusText})`,
+      allCityText: 'All City',
+      withinKmText: (km) => `within ${km} km`,
+      filterByTrade: 'Trade',
+      allTrades: 'All Trades',
+      cityLabel: 'City',
+      allCities: 'All Cities',
+      sortLabel: 'Sort',
+      sortDistance: 'Nearest First',
+      sortPayHigh: 'Highest Pay',
+      sortFairFirst: 'Fair Rate First',
+      clearFilters: 'Clear',
+      activeFilterSummary: 'Active Filter:',
+      noJobsWithinRadius: (radiusText) => `No jobs (${radiusText}) match this filter.`,
+      noJobsAny: 'No jobs match this filter.',
+      expandRadiusBtn: 'Expand to All City',
+      resetFiltersBtn: 'Reset Filters',
+      fairRateBadge: 'Fair Rate',
+      belowMarketBadge: 'Below Market',
+      advanceFeeRisk: 'Advance Fee Risk',
+      verifiedEmployer: 'Verified',
+      unverifiedEmployer: 'Unverified',
+      wageLockedBadge: 'Wage Locked',
+      teamJobBadge: (count) => `Team of ${count}`,
+      marketRateLabel: (rate) => `Market: ${rate}`,
+      callBtn: 'Call',
+      inspectTrustBtn: 'Check Trust & Pay',
+      acceptedStatus: 'Accepted',
+      reportedStatus: 'Reported',
+      bannedStatus: 'Banned',
+    },
+    trust: {
+      backToJobs: 'Back to Jobs',
+      safetyAlertTitle: 'Safety Warning: Risk Flags Detected',
+      safetyAlertSubtitle: 'Review these issues carefully before sharing details or visiting the site.',
+      advanceFeeFlag: 'Asks advance or registration fee (Scam Risk)',
+      belowMarketFlag: 'Daily pay is below the local fair market benchmark',
+      unverifiedFlag: 'Employer identity & payment track record are unverified',
+      reportListingBtn: 'Report Suspicious Job',
+      alreadyReported: 'Listing Reported',
+      employerTrustTitle: 'Employer Verification & Trust Check',
+      trustScoreLabel: 'Trust Score',
+      verifiedJobsCount: (n) => `${n} completed payouts`,
+      memberSince: (year) => `Member since ${year}`,
+      verificationMethodLabel: 'Verification Method',
+      documentCheckLabel: 'Document / KYC Check',
+      disputeHistoryLabel: 'Dispute History',
+      safetyChecklistTitle: 'Safety & Fair-Wage Checks',
+      wageComparisonTitle: 'Fair-Wage Comparison',
+      offeredDailyPay: 'Offered Daily Pay',
+      marketBenchmark: 'Local Fair Benchmark',
+      belowMarketWarn: 'This pay is below local trade rates. You can negotiate or choose a Fair Rate job.',
+      fairPayOk: 'Meets or exceeds the local fair daily wage rate. Wage locks upon acceptance.',
+      directionsTitle: 'Site Route & Distance',
+      contactActionsTitle: 'Contact & Accept Job',
+      callDirectBtn: 'Direct Call',
+      simCallBtn: 'Simulate Safe Call',
+      acceptLockBtn: 'Accept & Lock Daily Wage',
+      alreadyAcceptedBtn: 'Accepted & Wage Locked',
+      blockedAcceptNote: 'High-risk listing: advance fee or unverified employer warning.',
+    },
+    confirmed: {
+      backToJobs: 'All Jobs',
+      confirmedTitle: 'Job Confirmed & Wage Locked!',
+      confirmedSubtitle: 'Your daily wage is protected by KaamConnect Fair-Pay Guardrail.',
+      lockedWageBadge: (pay) => `Locked at ₹${pay}/day`,
+      passportUpdatedNote: (count, code) => `Skill Passport (${code}) updated to ${count} verified jobs.`,
+      siteCheckInTitle: 'Work Site Attendance Check-In (GPS + OTP)',
+      siteCheckInVerified: 'Verified at Work Site by Employer',
+      siteCheckInCheckedIn: (otp, at) => `Checked in at ${at} · Share OTP: ${otp}`,
+      siteCheckInPending: 'Tap when you reach the work site to log GPS attendance & generate OTP.',
+      markReachedBtn: 'I Reached Site (Check-In)',
+      upiTitle: 'End-of-Day UPI Wage Receipt',
+      upiPaidBadge: (txnId, amount, at) => `Paid ₹${amount} via UPI (${txnId}) at ${at}`,
+      upiUnpaidNote: (amount) => `Pending completion payout of ₹${amount}. Employer records UPI receipt after shift.`,
+      wageGuardrailTitle: 'Wage Lock-In & Anti-Reduction Protection',
+      wageGuardrailDesc: 'If the employer tries to reduce your agreed daily wage at site, file an instant complaint to ban their account.',
+      employerAttemptedAlert: (locked, attempted) =>
+        `Alert: Employer attempted to cut locked pay from ₹${locked}/day to ₹${attempted}/day!`,
+      simulatePayCutBtn: 'Simulate Pay-Cut Attempt',
+      fileComplaintBtn: 'File Wage Complaint & Ban Employer',
+      viewPassportBtn: 'Open Skill Passport',
+      findMoreBtn: 'Browse More Jobs',
+    },
+    passport: {
+      verifiedTitle: 'Verified Skill Passport',
+      shareBtn: 'Share Profile',
+      downloadQrBtn: 'Download QR Card',
+      editNameBtn: 'Edit Name',
+      saveNameBtn: 'Save',
+      cancelBtn: 'Cancel',
+      verifiedJobsStat: 'Verified Jobs',
+      ratingStat: 'Worker Rating',
+      verifiedEarningsStat: 'Verified Earnings',
+      skillsTitle: 'AI & Peer Verified Skills',
+      workPhotosTitle: 'Verified Work Photo Portfolio',
+      uploadPhotoBtn: 'Upload & Verify Photo (AI)',
+      aiScoreLabel: (score) => `Quality Score: ${score}/100`,
+      inspectPhotoBtn: 'Inspect',
+      workHistoryTitle: 'Verified Job & UPI Payment History',
+      noHistory: 'Accepted jobs and UPI payout receipts will appear here.',
+      employerReviewLabel: 'Employer Review:',
+      upiReceiptLabel: (id) => `UPI Receipt: ${id}`,
+    },
+    alerts: {
+      title: 'Live Alerts & Team Hiring',
+      subtitle: 'Urgent same-day shifts, multi-worker crew requests & direct employer invites',
+      invitesTitle: 'Direct Employer Invites',
+      noInvites: 'No direct invites yet. Employers can invite you from the verified worker pool.',
+      acceptInviteBtn: 'Accept & Lock Wage',
+      declineInviteBtn: 'Decline',
+      inviteStatusAccepted: 'Accepted',
+      inviteStatusDeclined: 'Declined',
+      urgentAlertBadge: 'Urgent Same-Day Alert',
+      urgentTitle: 'Emergency MCB & Short-Circuit Repair · Kothrud',
+      urgentDesc: 'Verified homeowner needs an Electrician within 1 hour · ₹950/day locked.',
+      acceptUrgentBtn: 'Accept Urgent Shift',
+      skipBtn: 'Skip',
+      urgentAcceptedNote: 'Urgent shift accepted! Check your confirmed job & route.',
+      teamHiringBadge: 'Team Crew Hiring (3 Workers)',
+      teamTitle: 'Apartment Renovation Wiring Crew · Baner',
+      teamDesc: 'Contractor seeking 3 verified Electricians/Helpers for 4 days · ₹900/day each.',
+      teamConfirmBtn: 'Confirm Team Crew Slot',
+      teamConfirmedNote: 'Team slot confirmed! Your crew spot & locked daily wage are reserved.',
+      complaintsHistoryTitle: 'Filed Wage Complaints & Banned Employers',
+      noComplaints: 'Zero active disputes. Any reported wage violation appears here.',
+      bannedBadge: 'Account Banned',
+    },
+    modals: {
+      complaintTitle: 'File Wage Complaint & Ban Employer',
+      complaintSubtitle: (employer, pay) => `Report ${employer} for violating locked wage ₹${pay}/day`,
+      reasonLabel: 'Complaint Reason',
+      reasonDefault: (locked, attempted) =>
+        attempted
+          ? `Employer tried to reduce locked daily pay from ₹${locked} to ₹${attempted}`
+          : `Employer violated locked wage agreement of ₹${locked}/day`,
+      evidencePhotoLabel: 'Optional Evidence Photo',
+      uploadEvidenceBtn: 'Attach Site/Chat Photo',
+      voiceNoteLabel: 'Optional Voice Note',
+      recordVoiceBtn: 'Record Voice Statement',
+      recordingBtn: 'Recording...',
+      submitComplaintBtn: 'Submit Complaint & Ban Employer',
+      cancelBtn: 'Cancel',
+      bannedTitle: 'Employer Account Banned',
+      bannedDesc: (employer) =>
+        `${employer} has been permanently banned from KaamConnect and removed from active worker listings.`,
+      doneBtn: 'Done',
+      uploadTitle: 'Verify Work Photo with Gemini Vision',
+      photoTitleLabel: 'Work Description / Title',
+      photoTitleDefault: '3-Phase Distribution Board Wiring',
+      photoLocLabel: 'Work Location / Area',
+      photoLocDefault: 'Kothrud, Pune',
+      tradeLabel: 'Trade Category',
+      selectImageLabel: 'Select Work Photo',
+      verifyWithAiBtn: 'Verify & Add to Passport',
+      verifyingAiBtn: 'Analyzing with Gemini Vision...',
+      inspectTitle: 'Verified Work Photo Details',
+      shareTitle: 'Share Skill Passport',
+      shareDesc: 'Share your QR code or profile link with homeowners and contractors.',
+      copyLinkBtn: 'Copy Verification Link',
+      copiedLinkBtn: 'Copied!',
+      reportedTitle: 'Job Listing Reported',
+      reportedDesc: (title) => `"${title}" has been flagged for safety review and hidden from your feed.`,
+      closeBtn: 'Close',
+    },
+  },
+  'hi-IN': {
+    chat: {
+      gpsBannerTitle: 'Google Maps पर 5 किमी दायरे के लिए GPS चालू करें',
+      gpsBannerSubtitle: 'पास के उचित वेतन वाले काम अपने आप देखें, या Skip करके अपना इलाका बोलें/लिखें।',
+      allowGpsBtn: 'GPS चालू करें (5 किमी)',
+      skipBtn: 'GPS छोड़ें',
+      gpsActiveBadge: (label, radiusText) => `केंद्र: ${label} · ${radiusText}`,
+      refreshJobsBtn: 'रीफ्रेश',
+      voiceBadge: 'आवाज़-आधारित काम खोज और AI सहायक',
+      heroTitle: 'बोलकर या लिखकर उचित वेतन वाला काम पाएं',
+      heroSubtitle: 'अपना नाम, काम और इलाका बोलें — या उचित मज़दूरी, नियोक्ता जांच और फोन नंबर पूछें।',
+      voiceActiveBadge: 'वॉइस गाइड चालू',
+      heroMicPrompt: 'माइक दबाएं और अपनी भाषा में बोलें',
+      inputPlaceholder: 'बोलें जैसे "मैं राजू, BTM Layout में इलेक्ट्रीशियन हूँ" या सवाल पूछें...',
+      findBtn: 'खोजें / पूछें',
+      listeningLabel: 'सुन रहा हूँ...',
+      quickPromptsTitle: 'एक-टैप वॉइस सवाल आज़माएं',
+      listeningBanner: 'सुन रहा हूँ... हिन्दी, कन्नड़, तमिल, तेलुगु, मराठी या अंग्रेज़ी में बोलें',
+      tapPromptLabel: 'अभी',
+      noMatchesToast: 'सीधा काम नहीं मिला — AI ने नीचे आपका जवाब दिया है।',
+      resultsFoundLabel: (count) => `${count} मिलते-जुलते काम मिले`,
+      viewAllMapBtn: 'नक्शे पर सभी देखें',
+      askAiLabel: 'KaamConnect AI',
+      aiSourceGemini: 'Gemini AI',
+      aiSourceLocal: 'तुरंत मैच',
+      extractedChipsPrefix: 'समझा गया:',
+      openMatchBtn: 'शीर्ष काम देखें',
+      viewAllJobsBtn: 'काम और नक्शा देखें',
+      voiceNotSupported: 'ब्राउज़र में वॉइस पहचान उपलब्ध नहीं है — कृपया नीचे टाइप करें।',
+      voiceError: 'आवाज़ साफ नहीं सुनाई दी। कृपया टाइप करें या दोबारा बोलें।',
+    },
+    jobs: {
+      title: 'आसपास के काम और Google नक्शा',
+      subtitle: (count, radiusText) => `${count} सत्यापित और खुले काम (${radiusText})`,
+      allCityText: 'पूरा शहर',
+      withinKmText: (km) => `${km} किमी के अंदर`,
+      filterByTrade: 'काम का प्रकार',
+      allTrades: 'सभी काम',
+      cityLabel: 'शहर',
+      allCities: 'सभी शहर',
+      sortLabel: 'क्रम',
+      sortDistance: 'सबसे पास पहले',
+      sortPayHigh: 'सबसे ज़्यादा वेतन',
+      sortFairFirst: 'उचित वेतन पहले',
+      clearFilters: 'साफ़ करें',
+      activeFilterSummary: 'सक्रिय फ़िल्टर:',
+      noJobsWithinRadius: (radiusText) => `इस फ़िल्टर में (${radiusText}) कोई काम नहीं मिला।`,
+      noJobsAny: 'इस फ़िल्टर से कोई काम नहीं मिला।',
+      expandRadiusBtn: 'पूरे शहर में देखें',
+      resetFiltersBtn: 'फ़िल्टर हटाएं',
+      fairRateBadge: 'उचित वेतन',
+      belowMarketBadge: 'बाज़ार से कम',
+      advanceFeeRisk: 'एडवांस फीस जोखिम',
+      verifiedEmployer: 'वेरिफाइड',
+      unverifiedEmployer: 'अनवेरिफाइड',
+      wageLockedBadge: 'वेतन लॉक',
+      teamJobBadge: (count) => `${count} लोगों की टीम`,
+      marketRateLabel: (rate) => `बाज़ार दर: ${rate}`,
+      callBtn: 'कॉल',
+      inspectTrustBtn: 'भरोसा और वेतन जांचें',
+      acceptedStatus: 'स्वीकृत',
+      reportedStatus: 'रिपोर्ट किया गया',
+      bannedStatus: 'बैन',
+    },
+    trust: {
+      backToJobs: 'कामों पर वापस जाएं',
+      safetyAlertTitle: 'सुरक्षा चेतावनी: जोखिम के संकेत मिले',
+      safetyAlertSubtitle: 'अपनी जानकारी देने या साइट पर जाने से पहले ये चेतावनियाँ ध्यान से पढ़ें।',
+      advanceFeeFlag: 'एडवांस या रजिस्ट्रेशन फीस मांगता है (धोखाधड़ी जोखिम)',
+      belowMarketFlag: 'दैनिक वेतन स्थानीय बाज़ार दर से कम है',
+      unverifiedFlag: 'नियोक्ता की पहचान और भुगतान रिकॉर्ड सत्यापित नहीं है',
+      reportListingBtn: 'संदिग्ध काम रिपोर्ट करें',
+      alreadyReported: 'रिपोर्ट किया जा चुका है',
+      employerTrustTitle: 'नियोक्ता सत्यापन और भरोसा जांच',
+      trustScoreLabel: 'ट्रस्ट स्कोर',
+      verifiedJobsCount: (n) => `${n} सफल भुगतान`,
+      memberSince: (year) => `${year} से सदस्य`,
+      verificationMethodLabel: 'सत्यापन तरीका',
+      documentCheckLabel: 'दस्तावेज़ / KYC जांच',
+      disputeHistoryLabel: 'विवाद इतिहास',
+      safetyChecklistTitle: 'सुरक्षा और उचित वेतन जांच',
+      wageComparisonTitle: 'उचित मज़दूरी तुलना',
+      offeredDailyPay: 'प्रस्तावित दैनिक वेतन',
+      marketBenchmark: 'स्थानीय उचित दर',
+      belowMarketWarn: 'यह वेतन स्थानीय दर से कम है। आप मोलभाव कर सकते हैं या उचित वेतन वाला काम चुन सकते हैं।',
+      fairPayOk: 'स्थानीय उचित दैनिक मज़दूरी के बराबर या उससे अधिक है। स्वीकार करने पर वेतन लॉक हो जाएगा।',
+      directionsTitle: 'साइट का रास्ता और दूरी',
+      contactActionsTitle: 'संपर्क करें और काम स्वीकार करें',
+      callDirectBtn: 'सीधा कॉल',
+      simCallBtn: 'सुरक्षित कॉल प्रीव्यू',
+      acceptLockBtn: 'काम स्वीकार करें और वेतन लॉक करें',
+      alreadyAcceptedBtn: 'स्वीकृत और वेतन लॉक',
+      blockedAcceptNote: 'उच्च जोखिम: एडवांस फीस या अनवेरिफाइड नियोक्ता चेतावनी।',
+    },
+    confirmed: {
+      backToJobs: 'सभी काम',
+      confirmedTitle: 'काम पक्का और वेतन लॉक हो गया!',
+      confirmedSubtitle: 'आपका दैनिक वेतन KaamConnect उचित मज़दूरी सुरक्षा से सुरक्षित है।',
+      lockedWageBadge: (pay) => `₹${pay}/दिन पर लॉक`,
+      passportUpdatedNote: (count, code) => `स्किल पासपोर्ट (${code}) अब ${count} सत्यापित कामों पर अपडेट हो गया।`,
+      siteCheckInTitle: 'कार्यस्थल उपस्थिति चेक-इन (GPS + OTP)',
+      siteCheckInVerified: 'नियोक्ता द्वारा कार्यस्थल पर सत्यापित',
+      siteCheckInCheckedIn: (otp, at) => `${at} पर चेक-इन · OTP साझा करें: ${otp}`,
+      siteCheckInPending: 'साइट पर पहुँचने पर GPS उपस्थिति दर्ज करने और OTP बनाने के लिए दबाएं।',
+      markReachedBtn: 'मैं साइट पर पहुँच गया (चेक-इन)',
+      upiTitle: 'दिन के अंत की UPI मज़दूरी रसीद',
+      upiPaidBadge: (txnId, amount, at) => `${at} पर UPI (${txnId}) से ₹${amount} भुगतान प्राप्त`,
+      upiUnpaidNote: (amount) => `₹${amount} का भुगतान शेष है। शिफ्ट पूरी होने पर नियोक्ता UPI रसीद दर्ज करेगा।`,
+      wageGuardrailTitle: 'वेतन लॉक-इन और कटौती सुरक्षा',
+      wageGuardrailDesc: 'यदि नियोक्ता साइट पर तय दैनिक वेतन कम करने की कोशिश करे, तो तुरंत शिकायत दर्ज कर उसका अकाउंट बैन करें।',
+      employerAttemptedAlert: (locked, attempted) =>
+        `चेतावनी: नियोक्ता ने लॉक वेतन ₹${locked}/दिन से घटाकर ₹${attempted}/दिन करने की कोशिश की!`,
+      simulatePayCutBtn: 'वेतन कटौती का परीक्षण करें',
+      fileComplaintBtn: 'वेतन शिकायत दर्ज करें और नियोक्ता बैन करें',
+      viewPassportBtn: 'स्किल पासपोर्ट खोलें',
+      findMoreBtn: 'और काम देखें',
+    },
+    passport: {
+      verifiedTitle: 'वेरिफाइड स्किल पासपोर्ट',
+      shareBtn: 'प्रोफाइल शेयर करें',
+      downloadQrBtn: 'QR कार्ड डाउनलोड करें',
+      editNameBtn: 'नाम बदलें',
+      saveNameBtn: 'सेव करें',
+      cancelBtn: 'रद्द करें',
+      verifiedJobsStat: 'सत्यापित काम',
+      ratingStat: 'कामगार रेटिंग',
+      verifiedEarningsStat: 'सत्यापित कमाई',
+      skillsTitle: 'AI और साथी-सत्यापित कौशल',
+      workPhotosTitle: 'सत्यापित काम के फ़ोटो पोर्टफोलियो',
+      uploadPhotoBtn: 'फ़ोटो अपलोड और AI सत्यापन',
+      aiScoreLabel: (score) => `गुणवत्ता स्कोर: ${score}/100`,
+      inspectPhotoBtn: 'विवरण देखें',
+      workHistoryTitle: 'सत्यापित काम और UPI भुगतान इतिहास',
+      noHistory: 'स्वीकृत काम और UPI भुगतान रसीदें यहाँ दिखाई देंगी।',
+      employerReviewLabel: 'नियोक्ता समीक्षा:',
+      upiReceiptLabel: (id) => `UPI रसीद: ${id}`,
+    },
+    alerts: {
+      title: 'लाइव अलर्ट और टीम भर्ती',
+      subtitle: 'आज की तुरंत शिफ्ट, टीम कामगार अनुरोध और सीधे नियोक्ता निमंत्रण',
+      invitesTitle: 'सीधे नियोक्ता निमंत्रण',
+      noInvites: 'अभी कोई सीधा निमंत्रण नहीं है। वेरिफाइड सूची से नियोक्ता आपको आमंत्रित कर सकते हैं।',
+      acceptInviteBtn: 'स्वीकार करें और वेतन लॉक करें',
+      declineInviteBtn: 'अस्वीकार करें',
+      inviteStatusAccepted: 'स्वीकृत',
+      inviteStatusDeclined: 'अस्वीकृत',
+      urgentAlertBadge: 'आज का तुरंत अलर्ट',
+      urgentTitle: 'आपातकालीन MCB और शॉर्ट-सर्किट मरम्मत · कोथरूड',
+      urgentDesc: 'वेरिफाइड घर मालिक को 1 घंटे में इलेक्ट्रीशियन चाहिए · ₹950/दिन लॉक।',
+      acceptUrgentBtn: 'तुरंत शिफ्ट स्वीकार करें',
+      skipBtn: 'छोड़ें',
+      urgentAcceptedNote: 'तुरंत शिफ्ट पक्की! अपने स्वीकृत काम और रास्ते की जांच करें।',
+      teamHiringBadge: 'टीम भर्ती (3 कामगार)',
+      teamTitle: 'अपार्टमेंट नवीनीकरण वायरिंग टीम · बानेर',
+      teamDesc: 'ठेकेदार को 4 दिनों के लिए 3 वेरिफाइड इलेक्ट्रीशियन/हेल्पर चाहिए · ₹900/दिन प्रत्येक।',
+      teamConfirmBtn: 'टीम स्लॉट पक्का करें',
+      teamConfirmedNote: 'टीम स्लॉट पक्का! आपकी सीट और लॉक दैनिक वेतन सुरक्षित है।',
+      complaintsHistoryTitle: 'दर्ज वेतन शिकायतें और बैन नियोक्ता',
+      noComplaints: 'कोई सक्रिय विवाद नहीं। किसी भी वेतन उल्लंघन की रिपोर्ट यहाँ दिखेगी।',
+      bannedBadge: 'अकाउंट बैन',
+    },
+    modals: {
+      complaintTitle: 'वेतन शिकायत दर्ज करें और नियोक्ता बैन करें',
+      complaintSubtitle: (employer, pay) => `लॉक वेतन ₹${pay}/दिन के उल्लंघन पर ${employer} की रिपोर्ट करें`,
+      reasonLabel: 'शिकायत का कारण',
+      reasonDefault: (locked, attempted) =>
+        attempted
+          ? `नियोक्ता ने लॉक दैनिक वेतन ₹${locked} से घटाकर ₹${attempted} करने की कोशिश की`
+          : `नियोक्ता ने ₹${locked}/दिन के लॉक वेतन समझौते का उल्लंघन किया`,
+      evidencePhotoLabel: 'वैकल्पिक सबूत फ़ोटो',
+      uploadEvidenceBtn: 'साइट/चैट फ़ोटो जोड़ें',
+      voiceNoteLabel: 'वैकल्पिक आवाज़ बयान',
+      recordVoiceBtn: 'आवाज़ बयान रिकॉर्ड करें',
+      recordingBtn: 'रिकॉर्ड हो रहा है...',
+      submitComplaintBtn: 'शिकायत दर्ज करें और नियोक्ता बैन करें',
+      cancelBtn: 'रद्द करें',
+      bannedTitle: 'नियोक्ता अकाउंट बैन हो गया',
+      bannedDesc: (employer) =>
+        `${employer} को KaamConnect से स्थायी रूप से बैन कर दिया गया है और सभी कामगार सूचियों से हटा दिया गया है।`,
+      doneBtn: 'हो गया',
+      uploadTitle: 'Gemini Vision से काम का फ़ोटो सत्यापित करें',
+      photoTitleLabel: 'काम का विवरण / शीर्षक',
+      photoTitleDefault: '3-फ़ेज़ डिस्ट्रीब्यूशन बोर्ड वायरिंग',
+      photoLocLabel: 'काम का स्थान / इलाका',
+      photoLocDefault: 'कोथरूड, पुणे',
+      tradeLabel: 'काम की श्रेणी',
+      selectImageLabel: 'काम का फ़ोटो चुनें',
+      verifyWithAiBtn: 'सत्यापित करें और पासपोर्ट में जोड़ें',
+      verifyingAiBtn: 'Gemini Vision से जांच हो रही है...',
+      inspectTitle: 'सत्यापित काम के फ़ोटो का विवरण',
+      shareTitle: 'स्किल पासपोर्ट शेयर करें',
+      shareDesc: 'अपना QR कोड या प्रोफाइल लिंक घर मालिकों और ठेकेदारों के साथ साझा करें।',
+      copyLinkBtn: 'सत्यापन लिंक कॉपी करें',
+      copiedLinkBtn: 'कॉपी हो गया!',
+      reportedTitle: 'काम सूचीबद्ध रिपोर्ट किया गया',
+      reportedDesc: (title) => `"${title}" को सुरक्षा जांच के लिए चिह्नित कर आपकी सूची से हटा दिया गया है।`,
+      closeBtn: 'बंद करें',
+    },
+  },
+  'kn-IN': {
+    chat: {
+      gpsBannerTitle: 'Google Maps ನಲ್ಲಿ 5 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಗಾಗಿ GPS ಆನ್ ಮಾಡಿ',
+      gpsBannerSubtitle: 'ಹತ್ತಿರದ ನ್ಯಾಯಯುತ ಕೆಲಸಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಹುಡುಕಿ, ಅಥವಾ Skip ಮಾಡಿ ನಿಮ್ಮ ಸ್ಥಳ ಹೇಳಿ/ಟೈಪ್ ಮಾಡಿ.',
+      allowGpsBtn: 'GPS ಅನುಮತಿಸಿ (5 ಕಿ.ಮೀ)',
+      skipBtn: 'GPS ಬಿಡಿ',
+      gpsActiveBadge: (label, radiusText) => `ಕೇಂದ್ರ: ${label} · ${radiusText}`,
+      refreshJobsBtn: 'ರಿಫ್ರೆಶ್',
+      voiceBadge: 'ಧ್ವನಿ-ಆಧಾರಿತ ಕೆಲಸ ಹುಡುಕಾಟ ಮತ್ತು AI ಸಹಾಯಕ',
+      heroTitle: 'ನ್ಯಾಯಯುತ ಕೆಲಸ ಪಡೆಯಲು ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ',
+      heroSubtitle: 'ನಿಮ್ಮ ಹೆಸರು, ಕೆಲಸ ಮತ್ತು ಸ್ಥಳ ಹೇಳಿ — ಅಥವಾ ನ್ಯಾಯಯುತ ಕೂಲಿ, ಮಾಲೀಕರ ಪರಿಶೀಲನೆ ಮತ್ತು ಫೋನ್ ನಂಬರ್ ಕೇಳಿ.',
+      voiceActiveBadge: 'ಧ್ವನಿ ಮಾರ್ಗದರ್ಶಿ ಸಕ್ರಿಯ',
+      heroMicPrompt: 'ಮೈಕ್ ಒತ್ತಿ ಯಾವುದೇ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿ',
+      inputPlaceholder: 'ಉದಾ: "ನಾನು ರಾಜು, BTM Layout ನಲ್ಲಿ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್" ಅಥವಾ ಪ್ರಶ್ನೆ ಕೇಳಿ...',
+      findBtn: 'ಹುಡುಕಿ / ಕೇಳಿ',
+      listeningLabel: 'ಕೇಳಲಾಗುತ್ತಿದೆ...',
+      quickPromptsTitle: 'ಒಂದು-ಟ್ಯಾಪ್ ಧ್ವನಿ ಪ್ರಶ್ನೆಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ',
+      listeningBanner: 'ಕೇಳಲಾಗುತ್ತಿದೆ... ಕನ್ನಡ, ಹಿಂದಿ, ತಮಿಳು, ತೆಲುಗು, ಮರಾಠಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ',
+      tapPromptLabel: 'ಈಗಷ್ಟೇ',
+      noMatchesToast: 'ನೇರ ಕೆಲಸ ಸಿಗಲಿಲ್ಲ — AI ಕೆಳಗೆ ಉತ್ತರ ನೀಡಿದೆ.',
+      resultsFoundLabel: (count) => `${count} ಹೊಂದಾಣಿಕೆಯ ಕೆಲಸಗಳು ಕಂಡುಬಂದಿವೆ`,
+      viewAllMapBtn: 'ನಕ್ಷೆಯಲ್ಲಿ ಎಲ್ಲವನ್ನೂ ನೋಡಿ',
+      askAiLabel: 'KaamConnect AI',
+      aiSourceGemini: 'Gemini AI',
+      aiSourceLocal: 'ತಕ್ಷಣದ ಹೊಂದಾಣಿಕೆ',
+      extractedChipsPrefix: 'ಅರ್ಥವಾಗಿದೆ:',
+      openMatchBtn: 'ಉತ್ತಮ ಕೆಲಸ ನೋಡಿ',
+      viewAllJobsBtn: 'ಕೆಲಸ ಮತ್ತು ನಕ್ಷೆ ನೋಡಿ',
+      voiceNotSupported: 'ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ — ದಯವಿಟ್ಟು ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.',
+      voiceError: 'ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    },
+    jobs: {
+      title: 'ಹತ್ತಿರದ ಕೆಲಸಗಳು ಮತ್ತು Google ನಕ್ಷೆ',
+      subtitle: (count, radiusText) => `${count} ವೆರಿಫೈಡ್ ಮತ್ತು ತೆರೆದ ಕೆಲಸಗಳು (${radiusText})`,
+      allCityText: 'ಇಡೀ ನಗರ',
+      withinKmText: (km) => `${km} ಕಿ.ಮೀ ಒಳಗೆ`,
+      filterByTrade: 'ಕೆಲಸದ ವಿಧ',
+      allTrades: 'ಎಲ್ಲಾ ಕೆಲಸಗಳು',
+      cityLabel: 'ನಗರ',
+      allCities: 'ಎಲ್ಲಾ ನಗರಗಳು',
+      sortLabel: 'ಕ್ರಮ',
+      sortDistance: 'ಹತ್ತಿರದವು ಮೊದಲು',
+      sortPayHigh: 'ಹೆಚ್ಚಿನ ಕೂಲಿ',
+      sortFairFirst: 'ನ್ಯಾಯಯುತ ದರ ಮೊದಲು',
+      clearFilters: 'ತೆರವುಗೊಳಿಸಿ',
+      activeFilterSummary: 'ಸಕ್ರಿಯ ಫಿಲ್ಟರ್:',
+      noJobsWithinRadius: (radiusText) => `ಈ ಫಿಲ್ಟರ್‌ಗೆ (${radiusText}) ಯಾವುದೇ ಕೆಲಸ ಸಿಗಲಿಲ್ಲ.`,
+      noJobsAny: 'ಈ ಫಿಲ್ಟರ್‌ಗೆ ಯಾವುದೇ ಕೆಲಸ ಸಿಗಲಿಲ್ಲ.',
+      expandRadiusBtn: 'ಇಡೀ ನಗರಕ್ಕೆ ವಿಸ್ತರಿಸಿ',
+      resetFiltersBtn: 'ಫಿಲ್ಟರ್ ರಿಸೆಟ್ ಮಾಡಿ',
+      fairRateBadge: 'ನ್ಯಾಯಯುತ ದರ',
+      belowMarketBadge: 'ಮಾರುಕಟ್ಟೆಗಿಂತ ಕಡಿಮೆ',
+      advanceFeeRisk: 'ಅಡ್ವಾನ್ಸ್ ಶುಲ್ಕ ಅಪಾಯ',
+      verifiedEmployer: 'ವೆರಿಫೈಡ್',
+      unverifiedEmployer: 'ವೆರಿಫೈಡ್ ಅಲ್ಲ',
+      wageLockedBadge: 'ಕೂಲಿ ಲಾಕ್',
+      teamJobBadge: (count) => `${count} ಜನರ ತಂಡ`,
+      marketRateLabel: (rate) => `ಮಾರುಕಟ್ಟೆ: ${rate}`,
+      callBtn: 'ಕರೆ',
+      inspectTrustBtn: 'ನಂಬಿಕೆ ಮತ್ತು ಕೂಲಿ ಪರಿಶೀಲಿಸಿ',
+      acceptedStatus: 'ಒಪ್ಪಿಕೊಳ್ಳಲಾಗಿದೆ',
+      reportedStatus: 'ವರದಿ ಮಾಡಲಾಗಿದೆ',
+      bannedStatus: 'ಬ್ಯಾನ್',
+    },
+    trust: {
+      backToJobs: 'ಕೆಲಸಗಳಿಗೆ ಹಿಂತಿರುಗಿ',
+      safetyAlertTitle: 'ಸುರಕ್ಷತಾ ಎಚ್ಚರಿಕೆ: ಅಪಾಯದ ಸೂಚನೆಗಳು ಕಂಡುಬಂದಿವೆ',
+      safetyAlertSubtitle: 'ಮಾಹಿತಿ ಹಂಚಿಕೊಳ್ಳುವ ಅಥವಾ ಸ್ಥಳಕ್ಕೆ ಹೋಗುವ ಮೊದಲು ಈ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
+      advanceFeeFlag: 'ಅಡ್ವಾನ್ಸ್ ಅಥವಾ ನೋಂದಣಿ ಶುಲ್ಕ ಕೇಳುತ್ತದೆ (ವಂಚನೆ ಅಪಾಯ)',
+      belowMarketFlag: 'ದಿನಗೂಲಿ ಸ್ಥಳೀಯ ಮಾರುಕಟ್ಟೆ ದರಕ್ಕಿಂತ ಕಡಿಮೆಯಿದೆ',
+      unverifiedFlag: 'ಮಾಲೀಕರ ಗುರುತು ಮತ್ತು ಪಾವತಿ ದಾಖಲೆ ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿಲ್ಲ',
+      reportListingBtn: 'ಅನುಮಾನಾಸ್ಪದ ಕೆಲಸ ವರದಿ ಮಾಡಿ',
+      alreadyReported: 'ವರದಿ ಮಾಡಲಾಗಿದೆ',
+      employerTrustTitle: 'ಮಾಲೀಕರ ಪರಿಶೀಲನೆ ಮತ್ತು ನಂಬಿಕೆ ತಪಾಸಣೆ',
+      trustScoreLabel: 'ನಂಬಿಕೆ ಸ್ಕೋರ್',
+      verifiedJobsCount: (n) => `${n} ಯಶಸ್ವಿ ಪಾವತಿಗಳು`,
+      memberSince: (year) => `${year} ರಿಂದ ಸದಸ್ಯರು`,
+      verificationMethodLabel: 'ಪರಿಶೀಲನಾ ವಿಧಾನ',
+      documentCheckLabel: 'ದಾಖಲೆ / KYC ಪರಿಶೀಲನೆ',
+      disputeHistoryLabel: 'ವಿವಾದ ಇತಿಹಾಸ',
+      safetyChecklistTitle: 'ಸುರಕ್ಷತೆ ಮತ್ತು ನ್ಯಾಯಯುತ ಕೂಲಿ ಪರಿಶೀಲನೆಗಳು',
+      wageComparisonTitle: 'ನ್ಯಾಯಯುತ ಕೂಲಿ ಹೋಲಿಕೆ',
+      offeredDailyPay: 'ನೀಡುವ ದಿನಗೂಲಿ',
+      marketBenchmark: 'ಸ್ಥಳೀಯ ನ್ಯಾಯಯುತ ದರ',
+      belowMarketWarn: 'ಈ ಕೂಲಿ ಸ್ಥಳೀಯ ದರಕ್ಕಿಂತ ಕಡಿಮೆಯಿದೆ. ನೀವು ಚೌಕಾಸಿ ಮಾಡಬಹುದು ಅಥವಾ ನ್ಯಾಯಯುತ ದರದ ಕೆಲಸ ಆಯ್ಕೆ ಮಾಡಬಹುದು.',
+      fairPayOk: 'ಸ್ಥಳೀಯ ನ್ಯಾಯಯುತ ದಿನಗೂಲಿಗೆ ಸಮನಾಗಿದೆ ಅಥವಾ ಹೆಚ್ಚಾಗಿದೆ. ಒಪ್ಪಿಕೊಂಡಾಗ ಕೂಲಿ ಲಾಕ್ ಆಗುತ್ತದೆ.',
+      directionsTitle: 'ಸ್ಥಳದ ದಾರಿ ಮತ್ತು ದೂರ',
+      contactActionsTitle: 'ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಕೆಲಸ ಒಪ್ಪಿಕೊಳ್ಳಿ',
+      callDirectBtn: 'ನೇರ ಕರೆ',
+      simCallBtn: 'ಸುರಕ್ಷಿತ ಕರೆ ಪ್ರೀವ್ಯೂ',
+      acceptLockBtn: 'ಒಪ್ಪಿಕೊಳ್ಳಿ ಮತ್ತು ದಿನಗೂಲಿ ಲಾಕ್ ಮಾಡಿ',
+      alreadyAcceptedBtn: 'ಒಪ್ಪಿಕೊಳ್ಳಲಾಗಿದೆ ಮತ್ತು ಲಾಕ್ ಆಗಿದೆ',
+      blockedAcceptNote: 'ಹೆಚ್ಚಿನ ಅಪಾಯ: ಮುಂಗಡ ಶುಲ್ಕ ಅಥವಾ ಪರಿಶೀಲಿಸದ ಮಾಲೀಕರ ಎಚ್ಚರಿಕೆ.',
+    },
+    confirmed: {
+      backToJobs: 'ಎಲ್ಲಾ ಕೆಲಸಗಳು',
+      confirmedTitle: 'ಕೆಲಸ ಖಚಿತ ಮತ್ತು ಕೂಲಿ ಲಾಕ್ ಆಗಿದೆ!',
+      confirmedSubtitle: 'ನಿಮ್ಮ ದಿನಗೂಲಿಯನ್ನು KaamConnect ನ್ಯಾಯಯುತ ಕೂಲಿ ರಕ್ಷಣೆಯಿಂದ ರಕ್ಷಿಸಲಾಗಿದೆ.',
+      lockedWageBadge: (pay) => `₹${pay}/ದಿನಕ್ಕೆ ಲಾಕ್`,
+      passportUpdatedNote: (count, code) => `ಸ್ಕಿಲ್ ಪಾಸ್‌ಪೋರ್ಟ್ (${code}) ಈಗ ${count} ಪರಿಶೀಲಿಸಿದ ಕೆಲಸಗಳಿಗೆ ನವೀಕರಿಸಲಾಗಿದೆ.`,
+      siteCheckInTitle: 'ಕೆಲಸದ ಸ್ಥಳ ಹಾಜರಾತಿ ಚೆಕ್-ಇನ್ (GPS + OTP)',
+      siteCheckInVerified: 'ಮಾಲೀಕರಿಂದ ಸ್ಥಳದಲ್ಲಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ',
+      siteCheckInCheckedIn: (otp, at) => `${at} ಕ್ಕೆ ಚೆಕ್-ಇನ್ · OTP ಹಂಚಿಕೊಳ್ಳಿ: ${otp}`,
+      siteCheckInPending: 'ಸ್ಥಳಕ್ಕೆ ತಲುಪಿದಾಗ GPS ಹಾಜರಾತಿ ದಾಖಲಿಸಲು ಮತ್ತು OTP ಪಡೆಯಲು ಒತ್ತಿ.',
+      markReachedBtn: 'ನಾನು ಸ್ಥಳಕ್ಕೆ ತಲುಪಿದ್ದೇನೆ (ಚೆಕ್-ಇನ್)',
+      upiTitle: 'ದಿನದ ಅಂತ್ಯದ UPI ಕೂಲಿ ರಸೀದಿ',
+      upiPaidBadge: (txnId, amount, at) => `${at} ಕ್ಕೆ UPI (${txnId}) ಮೂಲಕ ₹${amount} ಪಾವತಿಸಲಾಗಿದೆ`,
+      upiUnpaidNote: (amount) => `₹${amount} ಪಾವತಿ ಬಾಕಿ ಇದೆ. ಶಿಫ್ಟ್ ನಂತರ ಮಾಲೀಕರು UPI ರಸೀದಿ ದಾಖಲಿಸುತ್ತಾರೆ.`,
+      wageGuardrailTitle: 'ಕೂಲಿ ಲಾಕ್-ಇನ್ ಮತ್ತು ಕಡಿತ ರಕ್ಷಣೆ',
+      wageGuardrailDesc: 'ಮಾಲೀಕರು ಸ್ಥಳದಲ್ಲಿ ಒಪ್ಪಿದ ದಿನಗೂಲಿಯನ್ನು ಕಡಿಮೆ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿದರೆ ತಕ್ಷಣ ದೂರು ದಾಖಲಿಸಿ ಖಾತೆಯನ್ನು ಬ್ಯಾನ್ ಮಾಡಿ.',
+      employerAttemptedAlert: (locked, attempted) =>
+        `ಎಚ್ಚರಿಕೆ: ಮಾಲೀಕರು ಲಾಕ್ ಕೂಲಿಯನ್ನು ₹${locked}/ದಿನದಿಂದ ₹${attempted}/ದಿನಕ್ಕೆ ಕಡಿಮೆ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿದ್ದಾರೆ!`,
+      simulatePayCutBtn: 'ಕೂಲಿ ಕಡಿತ ಪರೀಕ್ಷಿಸಿ',
+      fileComplaintBtn: 'ದೂರು ದಾಖಲಿಸಿ ಮತ್ತು ಮಾಲೀಕರನ್ನು ಬ್ಯಾನ್ ಮಾಡಿ',
+      viewPassportBtn: 'ಸ್ಕಿಲ್ ಪಾಸ್‌ಪೋರ್ಟ್ ತೆರೆಯಿರಿ',
+      findMoreBtn: 'ಹೆಚ್ಚಿನ ಕೆಲಸ ನೋಡಿ',
+    },
+    passport: {
+      verifiedTitle: 'ಪರಿಶೀಲಿಸಿದ ಸ್ಕಿಲ್ ಪಾಸ್‌ಪೋರ್ಟ್',
+      shareBtn: 'ಪ್ರೊಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಿ',
+      downloadQrBtn: 'QR ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',
+      editNameBtn: 'ಹೆಸರು ಬದಲಾಯಿಸಿ',
+      saveNameBtn: 'ಉಳಿಸಿ',
+      cancelBtn: 'ರದ್ದುಮಾಡಿ',
+      verifiedJobsStat: 'ಪರಿಶೀಲಿಸಿದ ಕೆಲಸಗಳು',
+      ratingStat: 'ಕಾರ್ಮಿಕ ರೇಟಿಂಗ್',
+      verifiedEarningsStat: 'ಪರಿಶೀಲಿಸಿದ ಗಳಿಕೆ',
+      skillsTitle: 'AI ಮತ್ತು ಸಹೋದ್ಯೋಗಿ ಪರಿಶೀಲಿಸಿದ ಕೌಶಲ್ಯಗಳು',
+      workPhotosTitle: 'ಪರಿಶೀಲಿಸಿದ ಕೆಲಸದ ಫೋಟೋ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ',
+      uploadPhotoBtn: 'ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮತ್ತು AI ಪರಿಶೀಲನೆ',
+      aiScoreLabel: (score) => `ಗುಣಮಟ್ಟ ಸ್ಕೋರ್: ${score}/100`,
+      inspectPhotoBtn: 'ಪರಿಶೀಲಿಸಿ',
+      workHistoryTitle: 'ಪರಿಶೀಲಿಸಿದ ಕೆಲಸ ಮತ್ತು UPI ಪಾವತಿ ಇತಿಹಾಸ',
+      noHistory: 'ಒಪ್ಪಿಕೊಂಡ ಕೆಲಸಗಳು ಮತ್ತು UPI ಪಾವತಿ ರಸೀದಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.',
+      employerReviewLabel: 'ಮಾಲೀಕರ ವಿಮರ್ಶೆ:',
+      upiReceiptLabel: (id) => `UPI ರಸೀದಿ: ${id}`,
+    },
+    alerts: {
+      title: 'ಲೈವ್ ಅಲರ್ಟ್‌ಗಳು ಮತ್ತು ತಂಡದ ನೇಮಕಾತಿ',
+      subtitle: 'ತುರ್ತು ಇಂದಿನ ಶಿಫ್ಟ್‌ಗಳು, ತಂಡದ ಕೆಲಸಗಳು ಮತ್ತು ನೇರ ಮಾಲೀಕರ ಆಹ್ವಾನಗಳು',
+      invitesTitle: 'ನೇರ ಮಾಲೀಕರ ಆಹ್ವಾನಗಳು',
+      noInvites: 'ಇನ್ನೂ ನೇರ ಆಹ್ವಾನಗಳಿಲ್ಲ. ಪರಿಶೀಲಿಸಿದ ಪಟ್ಟಿಯಿಂದ ಮಾಲೀಕರು ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸಬಹುದು.',
+      acceptInviteBtn: 'ಒಪ್ಪಿಕೊಳ್ಳಿ ಮತ್ತು ಕೂಲಿ ಲಾಕ್ ಮಾಡಿ',
+      declineInviteBtn: 'ನಿರಾಕರಿಸಿ',
+      inviteStatusAccepted: 'ಒಪ್ಪಿಕೊಳ್ಳಲಾಗಿದೆ',
+      inviteStatusDeclined: 'ನಿರಾಕರಿಸಲಾಗಿದೆ',
+      urgentAlertBadge: 'ತುರ್ತು ಇಂದಿನ ಅಲರ್ಟ್',
+      urgentTitle: 'ತುರ್ತು MCB ಮತ್ತು ಶಾರ್ಟ್-ಸರ್ಕ್ಯೂಟ್ ದುರಸ್ತಿ · ಕೊಥ್ರುಡ್',
+      urgentDesc: 'ಪರಿಶೀಲಿಸಿದ ಮನೆ ಮಾಲೀಕರಿಗೆ 1 ಗಂಟೆಯಲ್ಲಿ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ ಬೇಕಾಗಿದ್ದಾರೆ · ₹950/ದಿನ ಲಾಕ್.',
+      acceptUrgentBtn: 'ತುರ್ತು ಶಿಫ್ಟ್ ಒಪ್ಪಿಕೊಳ್ಳಿ',
+      skipBtn: 'ಬಿಡಿ',
+      urgentAcceptedNote: 'ತುರ್ತು ಶಿಫ್ಟ್ ಖಚಿತವಾಗಿದೆ! ನಿಮ್ಮ ದೃಢಪಡಿಸಿದ ಕೆಲಸ ಮತ್ತು ದಾರಿ ಪರಿಶೀಲಿಸಿ.',
+      teamHiringBadge: 'ತಂಡದ ನೇಮಕಾತಿ (3 ಕಾರ್ಮಿಕರು)',
+      teamTitle: 'ಅಪಾರ್ಟ್‌ಮೆಂಟ್ ನವೀಕರಣ ವೈರಿಂಗ್ ತಂಡ · ಬಾನೇರ್',
+      teamDesc: 'ಗುತ್ತಿಗೆದಾರರಿಗೆ 4 ದಿನಗಳವರೆಗೆ 3 ಪರಿಶೀಲಿಸಿದ ಎಲೆಕ್ಟ್ರಿಷಿಯನ್‌ಗಳು/ಸಹಾಯಕರು ಬೇಕಾಗಿದ್ದಾರೆ · ತಲಾ ₹900/ದಿನ.',
+      teamConfirmBtn: 'ತಂಡದ ಸ್ಥಾನ ಖಚಿತಪಡಿಸಿ',
+      teamConfirmedNote: 'ತಂಡದ ಸ್ಥಾನ ಖಚಿತವಾಗಿದೆ! ನಿಮ್ಮ ಸ್ಥಾನ ಮತ್ತು ಲಾಕ್ ದಿನಗೂಲಿ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.',
+      complaintsHistoryTitle: 'ದಾಖಲಿಸಿದ ಕೂಲಿ ದೂರುಗಳು ಮತ್ತು ಬ್ಯಾನ್ ಮಾಲೀಕರು',
+      noComplaints: 'ಯಾವುದೇ ಸಕ್ರಿಯ ವಿವಾದಗಳಿಲ್ಲ. ವರದಿಯಾದ ಕೂಲಿ ಉಲ್ಲಂಘನೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.',
+      bannedBadge: 'ಖಾತೆ ಬ್ಯಾನ್',
+    },
+    modals: {
+      complaintTitle: 'ಕೂಲಿ ದೂರು ದಾಖಲಿಸಿ ಮತ್ತು ಮಾಲೀಕರನ್ನು ಬ್ಯಾನ್ ಮಾಡಿ',
+      complaintSubtitle: (employer, pay) => `ಲಾಕ್ ಕೂಲಿ ₹${pay}/ದಿನ ಉಲ್ಲಂಘನೆಗಾಗಿ ${employer} ವಿರುದ್ಧ ದೂರು ನೀಡಿ`,
+      reasonLabel: 'ದೂರಿನ ಕಾರಣ',
+      reasonDefault: (locked, attempted) =>
+        attempted
+          ? `ಮಾಲೀಕರು ಲಾಕ್ ದಿನಗೂಲಿಯನ್ನು ₹${locked} ನಿಂದ ₹${attempted} ಕ್ಕೆ ಕಡಿಮೆ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿದರು`
+          : `ಮಾಲೀಕರು ₹${locked}/ದಿನದ ಲಾಕ್ ಕೂಲಿ ಒಪ್ಪಂದವನ್ನು ಉಲ್ಲಂಘಿಸಿದ್ದಾರೆ`,
+      evidencePhotoLabel: 'ಐಚ್ಛಿಕ ಸಾಕ್ಷ್ಯ ಫೋಟೋ',
+      uploadEvidenceBtn: 'ಸೈಟ್/ಚಾಟ್ ಫೋಟೋ ಸೇರಿಸಿ',
+      voiceNoteLabel: 'ಐಚ್ಛಿಕ ಧ್ವನಿ ಹೇಳಿಕೆ',
+      recordVoiceBtn: 'ಧ್ವನಿ ಹೇಳಿಕೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ',
+      recordingBtn: 'ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ...',
+      submitComplaintBtn: 'ದೂರು ಸಲ್ಲಿಸಿ ಮತ್ತು ಮಾಲೀಕರನ್ನು ಬ್ಯಾನ್ ಮಾಡಿ',
+      cancelBtn: 'ರದ್ದುಮಾಡಿ',
+      bannedTitle: 'ಮಾಲೀಕರ ಖಾತೆ ಬ್ಯಾನ್ ಆಗಿದೆ',
+      bannedDesc: (employer) =>
+        `${employer} ಅವರನ್ನು KaamConnect ನಿಂದ ಶಾಶ್ವತವಾಗಿ ಬ್ಯಾನ್ ಮಾಡಲಾಗಿದೆ ಮತ್ತು ಎಲ್ಲಾ ಕೆಲಸದ ಪಟ್ಟಿಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.`,
+      doneBtn: 'ಮುಗಿಯಿತು',
+      uploadTitle: 'Gemini Vision ನಿಂದ ಕೆಲಸದ ಫೋಟೋ ಪರಿಶೀಲಿಸಿ',
+      photoTitleLabel: 'ಕೆಲಸದ ವಿವರ / ಶೀರ್ಷಿಕೆ',
+      photoTitleDefault: '3-ಫೇಸ್ ಡಿಸ್ಟ್ರಿಬ್ಯೂಷನ್ ಬೋರ್ಡ್ ವೈರಿಂಗ್',
+      photoLocLabel: 'ಕೆಲಸದ ಸ್ಥಳ / ಪ್ರದೇಶ',
+      photoLocDefault: 'ಕೊಥ್ರುಡ್, ಪುಣೆ',
+      tradeLabel: 'ಕೆಲಸದ ವರ್ಗ',
+      selectImageLabel: 'ಕೆಲಸದ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ',
+      verifyWithAiBtn: 'ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಪಾಸ್‌ಪೋರ್ಟ್‌ಗೆ ಸೇರಿಸಿ',
+      verifyingAiBtn: 'Gemini Vision ಪರಿಶೀಲಿಸುತ್ತಿದೆ...',
+      inspectTitle: 'ಪರಿಶೀಲಿಸಿದ ಕೆಲಸದ ಫೋಟೋ ವಿವರಗಳು',
+      shareTitle: 'ಸ್ಕಿಲ್ ಪಾಸ್‌ಪೋರ್ಟ್ ಹಂಚಿಕೊಳ್ಳಿ',
+      shareDesc: 'ನಿಮ್ಮ QR ಕೋಡ್ ಅಥವಾ ಪ್ರೊಫೈಲ್ ಲಿಂಕ್ ಅನ್ನು ಮನೆ ಮಾಲೀಕರು ಮತ್ತು ಗುತ್ತಿಗೆದಾರರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.',
+      copyLinkBtn: 'ಪರಿಶೀಲನಾ ಲಿಂಕ್ ಕಾಪಿ ಮಾಡಿ',
+      copiedLinkBtn: 'ಕಾಪಿ ಆಗಿದೆ!',
+      reportedTitle: 'ಕೆಲಸದ ಪಟ್ಟಿ ವರದಿ ಮಾಡಲಾಗಿದೆ',
+      reportedDesc: (title) => `"${title}" ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆಗಾಗಿ ಗುರುತಿಸಲಾಗಿದೆ ಮತ್ತು ನಿಮ್ಮ ಪಟ್ಟಿಯಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ.`,
+      closeBtn: 'ಮುಚ್ಚಿ',
+    },
+  },
+  'ta-IN': {
+    chat: {
+      gpsBannerTitle: 'Google Maps-ல் 5 கி.மீ சுற்றளவுக்கு GPS இயக்கவும்',
+      gpsBannerSubtitle: 'அருகிலுள்ள நியாயமான வேலைகளைத் தானாகப் பார்க்கவும், அல்லது Skip செய்து உங்கள் பகுதியைச் சொல்லவும்.',
+      allowGpsBtn: 'GPS அனுமதி (5 கி.மீ)',
+      skipBtn: 'GPS தவிர்',
+      gpsActiveBadge: (label, radiusText) => `மையம்: ${label} · ${radiusText}`,
+      refreshJobsBtn: 'புதுப்பி',
+      voiceBadge: 'குரல் வழி வேலை தேடல் & AI உதவியாளர்',
+      heroTitle: 'நியாயமான வேலை பெற பேசுங்கள் அல்லது தட்டச்சு செய்யுங்கள்',
+      heroSubtitle: 'உங்கள் பெயர், தொழில் & பகுதியைச் சொல்லுங்கள் — அல்லது சம்பளம், முதலாளி சரிபார்ப்பு & எண் பற்றி கேளுங்கள்.',
+      voiceActiveBadge: 'குரல் வழிகாட்டி இயக்கம்',
+      heroMicPrompt: 'மைக்கைத் தட்டி எந்த மொழியிலும் பேசுங்கள்',
+      inputPlaceholder: 'எ.கா: "நான் ராஜு, BTM Layout எலக்ட்ரீஷியன்" அல்லது கேள்வி கேளுங்கள்...',
+      findBtn: 'தேடு / கேள்',
+      listeningLabel: 'கேட்கிறது...',
+      quickPromptsTitle: 'ஒரு-தட்டல் குரல் கேள்விகள்',
+      listeningBanner: 'கேட்கிறது... தமிழ், இந்தி, கன்னடம், தெலுங்கு, மராத்தி அல்லது ஆங்கிலத்தில் பேசுங்கள்',
+      tapPromptLabel: 'இப்போது',
+      noMatchesToast: 'நேரடி வேலை இல்லை — AI கீழே பதிலளித்துள்ளது.',
+      resultsFoundLabel: (count) => `${count} பொருந்தும் வேலைகள்`,
+      viewAllMapBtn: 'வரைபடத்தில் அனைத்தும் பார்',
+      askAiLabel: 'KaamConnect AI',
+      aiSourceGemini: 'Gemini AI',
+      aiSourceLocal: 'உடனடி பொருத்தம்',
+      extractedChipsPrefix: 'புரிந்தது:',
+      openMatchBtn: 'சிறந்த வேலையைப் பார்',
+      viewAllJobsBtn: 'வேலைகள் & வரைபடம்',
+      voiceNotSupported: 'உலாவியில் குரல் ஏற்பி இல்லை — தயவுசெய்து கீழே தட்டச்சு செய்யவும்.',
+      voiceError: 'தெளிவாகக் கேட்கவில்லை. தட்டச்சு செய்யவும் அல்லது மீண்டும் பேசவும்.',
+    },
+    jobs: {
+      title: 'அருகிலுள்ள வேலைகள் & Google வரைபடம்',
+      subtitle: (count, radiusText) => `${count} சரிபார்க்கப்பட்ட & திறந்த வேலைகள் (${radiusText})`,
+      allCityText: 'முழு நகரம்',
+      withinKmText: (km) => `${km} கி.மீ உள்ளே`,
+      filterByTrade: 'தொழில்',
+      allTrades: 'அனைத்து தொழில்கள்',
+      cityLabel: 'நகரம்',
+      allCities: 'அனைத்து நகரங்கள்',
+      sortLabel: 'வரிசை',
+      sortDistance: 'அருகில் முதலில்',
+      sortPayHigh: 'அதிக சம்பளம்',
+      sortFairFirst: 'நியாயமான கூலி முதலில்',
+      clearFilters: 'அழி',
+      activeFilterSummary: 'செயலில் உள்ள வடிகட்டி:',
+      noJobsWithinRadius: (radiusText) => `இந்த வடிகட்டியில் (${radiusText}) வேலை இல்லை.`,
+      noJobsAny: 'இந்த வடிகட்டிக்கு வேலைகள் இல்லை.',
+      expandRadiusBtn: 'முழு நகரத்திற்கும் விரிவுபடுத்து',
+      resetFiltersBtn: 'வடிகட்டியை மீட்டமை',
+      fairRateBadge: 'நியாயமான கூலி',
+      belowMarketBadge: 'சந்தையை விட குறைவு',
+      advanceFeeRisk: 'முன்பண ஆபத்து',
+      verifiedEmployer: 'சரிபார்க்கப்பட்டது',
+      unverifiedEmployer: 'சரிபார்க்கப்படாதது',
+      wageLockedBadge: 'சம்பளம் லாக்',
+      teamJobBadge: (count) => `${count} பேர் குழு`,
+      marketRateLabel: (rate) => `சந்தை விகிதம்: ${rate}`,
+      callBtn: 'அழை',
+      inspectTrustBtn: 'நம்பிக்கை & சம்பளம் பார்',
+      acceptedStatus: 'ஏற்கப்பட்டது',
+      reportedStatus: 'புகார் செய்யப்பட்டது',
+      bannedStatus: 'தடை',
+    },
+    trust: {
+      backToJobs: 'வேலைகளுக்குத் திரும்பு',
+      safetyAlertTitle: 'பாதுகாப்பு எச்சரிக்கை: ஆபத்து அறிகுறிகள்',
+      safetyAlertSubtitle: 'விவரங்களைப் பகிரும் முன் அல்லது தளத்திற்குச் செல்லும் முன் இவற்றைச் சரிபார்க்கவும்.',
+      advanceFeeFlag: 'முன்பணம் அல்லது பதிவு கட்டணம் கேட்கிறது (மோசடி ஆபத்து)',
+      belowMarketFlag: 'தினசரி சம்பளம் உள்ளூர் சந்தை விகிதத்தை விட குறைவு',
+      unverifiedFlag: 'முதலாளி அடையாளம் & பணம் செலுத்தும் பதிவு சரிபார்க்கப்படவில்லை',
+      reportListingBtn: 'சந்தேக வேலை புகார் செய்',
+      alreadyReported: 'புகார் செய்யப்பட்டது',
+      employerTrustTitle: 'முதலாளி சரிபார்ப்பு & நம்பிக்கை ஆய்வு',
+      trustScoreLabel: 'நம்பிக்கை மதிப்பெண்',
+      verifiedJobsCount: (n) => `${n} வெற்றிகரமான பணம் செலுத்தல்கள்`,
+      memberSince: (year) => `${year} முதல் உறுப்பினர்`,
+      verificationMethodLabel: 'சரிபார்ப்பு முறை',
+      documentCheckLabel: 'ஆவணம் / KYC சரிபார்ப்பு',
+      disputeHistoryLabel: 'தகராறு வரலாறு',
+      safetyChecklistTitle: 'பாதுகாப்பு & நியாயமான கூலி சோதனைகள்',
+      wageComparisonTitle: 'நியாயமான கூலி ஒப்பீடு',
+      offeredDailyPay: 'வழங்கும் தினசரி சம்பளம்',
+      marketBenchmark: 'உள்ளூர் நியாயமான விகிதம்',
+      belowMarketWarn: 'இந்த சம்பளம் உள்ளூர் விகிதத்தை விட குறைவு. நீங்கள் பேச்சுவார்த்தை நடத்தலாம் அல்லது நியாயமான வேலையைத் தேர்ந்தெடுக்கலாம்.',
+      fairPayOk: 'உள்ளூர் நியாயமான தினசரி கூலிக்கு சமம் அல்லது அதிகம். ஏற்றதும் சம்பளம் லாக் ஆகும்.',
+      directionsTitle: 'தள வழி & தூரம்',
+      contactActionsTitle: 'தொடர்பு கொண்டு வேலையை ஏற்கவும்',
+      callDirectBtn: 'நேரடி அழைப்பு',
+      simCallBtn: 'பாதுகாப்பான அழைப்பு முன்னோட்டம்',
+      acceptLockBtn: 'வேலையை ஏற்று சம்பளத்தை லாக் செய்',
+      alreadyAcceptedBtn: 'ஏற்கப்பட்டது & சம்பளம் லாக்',
+      blockedAcceptNote: 'அதிக ஆபத்து: முன்பணம் அல்லது சரிபார்க்கப்படாத முதலாளி எச்சரிக்கை.',
+    },
+    confirmed: {
+      backToJobs: 'அனைத்து வேலைகள்',
+      confirmedTitle: 'வேலை உறுதியாகி சம்பளம் லாக் ஆனது!',
+      confirmedSubtitle: 'உங்கள் தினசரி கூலி KaamConnect நியாயமான சம்பளப் பாதுகாப்பால் பாதுகாக்கப்படுகிறது.',
+      lockedWageBadge: (pay) => `₹${pay}/நாள் லாக்`,
+      passportUpdatedNote: (count, code) => `திறன் பாஸ்போர்ட் (${code}) ${count} சரிபார்க்கப்பட்ட வேலைகளாக புதுப்பிக்கப்பட்டது.`,
+      siteCheckInTitle: 'தள வருகை பதிவு (GPS + OTP)',
+      siteCheckInVerified: 'முதலாளியால் தளத்தில் சரிபார்க்கப்பட்டது',
+      siteCheckInCheckedIn: (otp, at) => `${at} வருகை பதிவு · OTP பகிரவும்: ${otp}`,
+      siteCheckInPending: 'வேலை இடத்தை அடைந்ததும் GPS வருகை மற்றும் OTP பெற தட்டவும்.',
+      markReachedBtn: 'நான் தளம் வந்தேன் (Check-In)',
+      upiTitle: 'நாளின் இறுதி UPI சம்பள ரசீது',
+      upiPaidBadge: (txnId, amount, at) => `${at}-க்கு UPI (${txnId}) மூலம் ₹${amount} செலுத்தப்பட்டது`,
+      upiUnpaidNote: (amount) => `₹${amount} நிலுவையில் உள்ளது. பணி முடிந்ததும் முதலாளி UPI ரசீது பதிவிடுவார்.`,
+      wageGuardrailTitle: 'சம்பள லாக்-இன் & குறைப்பு தடுப்பு',
+      wageGuardrailDesc: 'தளத்தில் முதலாளி ஒப்புக்கொண்ட தினசரி சம்பளத்தைக் குறைக்க முயன்றால், உடனே புகார் அளித்து கணக்கைத் தடை செய்யலாம்.',
+      employerAttemptedAlert: (locked, attempted) =>
+        `எச்சரிக்கை: முதலாளி லாக் சம்பளத்தை ₹${locked}/நாளிலிருந்து ₹${attempted}/நாளாகக் குறைக்க முயன்றார்!`,
+      simulatePayCutBtn: 'சம்பளக் குறைப்பைச் சோதி',
+      fileComplaintBtn: 'புகார் அளித்து முதலாளியைத் தடை செய்',
+      viewPassportBtn: 'திறன் பாஸ்போர்ட் திற',
+      findMoreBtn: 'மேலும் வேலைகள் பார்',
+    },
+    passport: {
+      verifiedTitle: 'சரிபார்க்கப்பட்ட திறன் பாஸ்போர்ட்',
+      shareBtn: 'சுயவிவரம் பகிர்',
+      downloadQrBtn: 'QR கார்டு பதிவிறக்கு',
+      editNameBtn: 'பெயர் மாற்று',
+      saveNameBtn: 'சேமி',
+      cancelBtn: 'ரத்து',
+      verifiedJobsStat: 'சரிபார்க்கப்பட்ட வேலைகள்',
+      ratingStat: 'தொழிலாளி மதிப்பீடு',
+      verifiedEarningsStat: 'சரிபார்க்கப்பட்ட வருமானம்',
+      skillsTitle: 'AI & சக தொழிலாளி சரிபார்த்த திறன்கள்',
+      workPhotosTitle: 'சரிபார்க்கப்பட்ட வேலை புகைப்படங்கள்',
+      uploadPhotoBtn: 'புகைப்படம் பதிவேற்றி AI சரிபார்',
+      aiScoreLabel: (score) => `தர மதிப்பெண்: ${score}/100`,
+      inspectPhotoBtn: 'ஆய்வு செய்',
+      workHistoryTitle: 'சரிபார்க்கப்பட்ட வேலை & UPI வரலாறு',
+      noHistory: 'ஏற்கப்பட்ட வேலைகள் மற்றும் UPI ரசீதுகள் இங்கே தோன்றும்.',
+      employerReviewLabel: 'முதலாளி கருத்து:',
+      upiReceiptLabel: (id) => `UPI ரசீது: ${id}`,
+    },
+    alerts: {
+      title: 'நேரலை அறிவிப்புகள் & குழு ஆள் எடுப்பு',
+      subtitle: 'இன்றைய அவசர வேலைகள், குழு கோரிக்கைகள் & நேரடி அழைப்புகள்',
+      invitesTitle: 'நேரடி முதலாளி அழைப்புகள்',
+      noInvites: 'இன்னும் நேரடி அழைப்புகள் இல்லை. சரிபார்க்கப்பட்ட பட்டியலில் இருந்து முதலாளிகள் அழைக்கலாம்.',
+      acceptInviteBtn: 'ஏற்று சம்பளம் லாக் செய்',
+      declineInviteBtn: 'மறு',
+      inviteStatusAccepted: 'ஏற்கப்பட்டது',
+      inviteStatusDeclined: 'மறுக்கப்பட்டது',
+      urgentAlertBadge: 'அவசர இன்றைய அறிவிப்பு',
+      urgentTitle: 'அவசர MCB & ஷார்ட்-சர்க்யூட் பழுது · கோத்ரூட்',
+      urgentDesc: 'சரிபார்க்கப்பட்ட வீட்டு உரிமையாளருக்கு 1 மணி நேரத்தில் எலக்ட்ரீஷியன் தேவை · ₹950/நாள் லாக்.',
+      acceptUrgentBtn: 'அவசர வேலையை ஏற்றுக்கொள்',
+      skipBtn: 'தவிர்',
+      urgentAcceptedNote: 'அவசர வேலை உறுதியானது! உங்கள் உறுதிசெய்யப்பட்ட வேலை மற்றும் வழியைப் பார்க்கவும்.',
+      teamHiringBadge: 'குழு ஆள் எடுப்பு (3 தொழிலாளர்கள்)',
+      teamTitle: 'அபார்ட்மெண்ட் புதுப்பிப்பு வயரிங் குழு · பானேர்',
+      teamDesc: 'ஒப்பந்ததாரருக்கு 4 நாட்களுக்கு 3 சரிபார்க்கப்பட்ட எலக்ட்ரீஷியன்/உதவியாளர்கள் தேவை · தலா ₹900/நாள்.',
+      teamConfirmBtn: 'குழு இடத்தை உறுதி செய்',
+      teamConfirmedNote: 'குழு இடம் உறுதியானது! உங்கள் இடமும் லாக் சம்பளமும் பாதுகாக்கப்பட்டது.',
+      complaintsHistoryTitle: 'பதிவு செய்யப்பட்ட புகார்கள் & தடை செய்யப்பட்ட முதலாளிகள்',
+      noComplaints: 'செயலில் தகராறுகள் இல்லை. புகார் செய்யப்பட்ட சம்பள மீறல்கள் இங்கே தோன்றும்.',
+      bannedBadge: 'கணக்கு தடை',
+    },
+    modals: {
+      complaintTitle: 'சம்பளப் புகார் அளித்து முதலாளியைத் தடை செய்',
+      complaintSubtitle: (employer, pay) => `லாக் சம்பளம் ₹${pay}/நாள் மீறலுக்காக ${employer} மீது புகார் செய்யவும்`,
+      reasonLabel: 'புகார் காரணம்',
+      reasonDefault: (locked, attempted) =>
+        attempted
+          ? `முதலாளி லாக் தினசரி சம்பளத்தை ₹${locked}-லிருந்து ₹${attempted}-ஆகக் குறைக்க முயன்றார்`
+          : `முதலாளி ₹${locked}/நாள் லாக் சம்பள ஒப்பந்தத்தை மீறினார்`,
+      evidencePhotoLabel: 'விருப்ப ஆதார புகைப்படம்',
+      uploadEvidenceBtn: 'தள/அரட்டை புகைப்படம் இணை',
+      voiceNoteLabel: 'விருப்ப குரல் பதிவு',
+      recordVoiceBtn: 'குரல் வாக்குமூலம் பதிவு செய்',
+      recordingBtn: 'பதிவு செய்கிறது...',
+      submitComplaintBtn: 'புகார் சமர்ப்பித்து முதலாளியைத் தடை செய்',
+      cancelBtn: 'ரத்து',
+      bannedTitle: 'முதலாளி கணக்கு தடை செய்யப்பட்டது',
+      bannedDesc: (employer) =>
+        `${employer} KaamConnect-ல் இருந்து நிரந்தரமாகத் தடை செய்யப்பட்டு அனைத்து வேலைப் பட்டியல்களில் இருந்தும் நீக்கப்பட்டார்.`,
+      doneBtn: 'முடிந்தது',
+      uploadTitle: 'Gemini Vision மூலம் வேலை புகைப்படத்தைச் சரிபார்க்கவும்',
+      photoTitleLabel: 'வேலை விளக்கம் / தலைப்பு',
+      photoTitleDefault: '3-பேஸ் விநியோக பலகை வயரிங்',
+      photoLocLabel: 'வேலை இடம் / பகுதி',
+      photoLocDefault: 'கோத்ரூட், புனே',
+      tradeLabel: 'தொழில் வகை',
+      selectImageLabel: 'வேலை புகைப்படத்தைத் தேர்ந்தெடுக்கவும்',
+      verifyWithAiBtn: 'சரிபார்த்து பாஸ்போர்ட்டில் சேர்',
+      verifyingAiBtn: 'Gemini Vision ஆய்வு செய்கிறது...',
+      inspectTitle: 'சரிபார்க்கப்பட்ட வேலை புகைப்பட விவரம்',
+      shareTitle: 'திறன் பாஸ்போர்ட் பகிர்',
+      shareDesc: 'உங்கள் QR குறியீடு அல்லது சுயவிவர இணைப்பை வீட்டு உரிமையாளர்கள் மற்றும் ஒப்பந்ததாரர்களுடன் பகிரவும்.',
+      copyLinkBtn: 'சரிபார்ப்பு இணைப்பை நகலெடு',
+      copiedLinkBtn: 'நகலெடுக்கப்பட்டது!',
+      reportedTitle: 'வேலைப் பட்டியல் புகார் செய்யப்பட்டது',
+      reportedDesc: (title) => `"${title}" பாதுகாப்பு ஆய்வுக்குக் குறிக்கப்பட்டு உங்கள் பட்டியலில் இருந்து மறைக்கப்பட்டது.`,
+      closeBtn: 'மூடு',
+    },
+  },
+  'te-IN': {
+    chat: {
+      gpsBannerTitle: 'Google Maps లో 5 కి.మీ పరిధి కోసం GPS ఆన్ చేయండి',
+      gpsBannerSubtitle: 'సమీపంలోని న్యాయమైన పనులను స్వయంచాలకంగా కనుగొనండి, లేదా Skip చేసి మీ ప్రాంతాన్ని చెప్పండి/టైప్ చేయండి.',
+      allowGpsBtn: 'GPS అనుమతించు (5 కి.మీ)',
+      skipBtn: 'GPS వదిలివేయి',
+      gpsActiveBadge: (label, radiusText) => `కేంద్రం: ${label} · ${radiusText}`,
+      refreshJobsBtn: 'రిఫ్రెష్',
+      voiceBadge: 'వాయిస్ ఆధారిత పని శోధన & AI అసిస్టెంట్',
+      heroTitle: 'న్యాయమైన పని పొందడానికి మాట్లాడండి లేదా టైప్ చేయండి',
+      heroSubtitle: 'మీ పేరు, పని & ప్రాంతం చెప్పండి — లేదా న్యాయమైన వేతనం, యజమాని వెరిఫికేషన్ & ఫోన్ నంబర్ అడగండి.',
+      voiceActiveBadge: 'వాయిస్ గైడ్ సక్రియం',
+      heroMicPrompt: 'మైక్ నొక్కి ఏ భాషలోనైనా మాట్లాడండి',
+      inputPlaceholder: 'ఉదా: "నేను రాజు, BTM Layout ఎలక్ట్రీషియన్" లేదా ప్రశ్న అడగండి...',
+      findBtn: 'వెతకండి / అడగండి',
+      listeningLabel: 'వింటోంది...',
+      quickPromptsTitle: 'ఒక్క-ట్యాప్ వాయిస్ ప్రశ్నలను ప్రయత్నించండి',
+      listeningBanner: 'వింటోంది... తెలుగు, హిందీ, కన్నడ, తమిళం, మరాఠీ లేదా ఇంగ్లీష్‌లో మాట్లాడండి',
+      tapPromptLabel: 'ఇప్పుడే',
+      noMatchesToast: 'నేరుగా పనులు దొరకలేదు — AI క్రింద సమాధానం ఇచ్చింది.',
+      resultsFoundLabel: (count) => `${count} సరిపోయే పనులు దొరికాయి`,
+      viewAllMapBtn: 'మ్యాప్‌లో అన్నీ చూడండి',
+      askAiLabel: 'KaamConnect AI',
+      aiSourceGemini: 'Gemini AI',
+      aiSourceLocal: 'తక్షణ సరిపోలిక',
+      extractedChipsPrefix: 'అర్థమైంది:',
+      openMatchBtn: 'టాప్ పని చూడండి',
+      viewAllJobsBtn: 'పనులు & మ్యాప్ చూడండి',
+      voiceNotSupported: 'బ్రౌజర్‌లో వాయిస్ గుర్తింపు లేదు — దయచేసి క్రింద టైప్ చేయండి.',
+      voiceError: 'స్పష్టంగా వినిపించలేదు. దయచేసి టైప్ చేయండి లేదా మళ్ళీ ప్రయత్నించండి.',
+    },
+    jobs: {
+      title: 'సమీప పనులు & Google మ్యాప్',
+      subtitle: (count, radiusText) => `${count} వెరిఫైడ్ & ఓపెన్ పనులు (${radiusText})`,
+      allCityText: 'నగరమంతా',
+      withinKmText: (km) => `${km} కి.మీ లోపల`,
+      filterByTrade: 'పని రకం',
+      allTrades: 'అన్ని పనులు',
+      cityLabel: 'నగరం',
+      allCities: 'అన్ని నగరాలు',
+      sortLabel: 'క్రమం',
+      sortDistance: 'దగ్గరవి ముందు',
+      sortPayHigh: 'అత్యధిక వేతనం',
+      sortFairFirst: 'న్యాయమైన రేటు ముందు',
+      clearFilters: 'క్లియర్',
+      activeFilterSummary: 'యాక్టివ్ ఫిల్టర్:',
+      noJobsWithinRadius: (radiusText) => `ఈ ఫిల్టర్‌లో (${radiusText}) పనులు లేవు.`,
+      noJobsAny: 'ఈ ఫిల్టర్‌కు సరిపోయే పనులు లేవు.',
+      expandRadiusBtn: 'నగరమంతా విస్తరించండి',
+      resetFiltersBtn: 'ఫిల్టర్‌లు రీసెట్ చేయండి',
+      fairRateBadge: 'న్యాయమైన రేటు',
+      belowMarketBadge: 'మార్కెట్ కంటే తక్కువ',
+      advanceFeeRisk: 'అడ్వాన్స్ ఫీజు రిస్క్',
+      verifiedEmployer: 'వెరిఫైడ్',
+      unverifiedEmployer: 'వెరిఫై కానిది',
+      wageLockedBadge: 'వేతనం లాక్',
+      teamJobBadge: (count) => `${count} మంది టీమ్`,
+      marketRateLabel: (rate) => `మార్కెట్: ${rate}`,
+      callBtn: 'కాల్',
+      inspectTrustBtn: 'నమ్మకం & వేతనం చూడండి',
+      acceptedStatus: 'అంగీకరించబడింది',
+      reportedStatus: 'నివేదించబడింది',
+      bannedStatus: 'బ్యాన్',
+    },
+    trust: {
+      backToJobs: 'పనులకు తిరిగి వెళ్ళండి',
+      safetyAlertTitle: 'భద్రతా హెచ్చరిక: రిస్క్ సంకేతాలు గుర్తించబడ్డాయి',
+      safetyAlertSubtitle: 'వివరాలు పంచుకునే ముందు లేదా సైట్‌కు వెళ్ళే ముందు వీటిని జాగ్రత్తగా చూడండి.',
+      advanceFeeFlag: 'అడ్వాన్స్ లేదా రిజిస్ట్రేషన్ ఫీజు అడుగుతుంది (మోసం రిస్క్)',
+      belowMarketFlag: 'రోజువారీ వేతనం స్థానిక మార్కెట్ రేటు కంటే తక్కువగా ఉంది',
+      unverifiedFlag: 'యజమాని గుర్తింపు & చెల్లింపు రికార్డ్ వెరిఫై చేయబడలేదు',
+      reportListingBtn: 'అనుమానాస్పద పనిని రిపోర్ట్ చేయండి',
+      alreadyReported: 'ఇప్పటికే రిపోర్ట్ చేయబడింది',
+      employerTrustTitle: 'యజమాని వెరిఫికేషన్ & ట్రస్ట్ తనిఖీ',
+      trustScoreLabel: 'ట్రస్ట్ స్కోర్',
+      verifiedJobsCount: (n) => `${n} విజయవంతమైన చెల్లింపులు`,
+      memberSince: (year) => `${year} నుండి సభ్యులు`,
+      verificationMethodLabel: 'వెరిఫికేషన్ విధానం',
+      documentCheckLabel: 'డాక్యుమెంట్ / KYC తనిఖీ',
+      disputeHistoryLabel: 'వివాద చరిత్ర',
+      safetyChecklistTitle: 'భద్రత & న్యాయమైన వేతన తనిఖీలు',
+      wageComparisonTitle: 'న్యాయమైన వేతన పోలిక',
+      offeredDailyPay: 'ఆఫర్ చేసిన రోజువారీ వేతనం',
+      marketBenchmark: 'స్థానిక న్యాయమైన రేటు',
+      belowMarketWarn: 'ఈ వేతనం స్థానిక రేట్ల కంటే తక్కువగా ఉంది. మీరు బేరం చేయవచ్చు లేదా న్యాయమైన రేటు పనిని ఎంచుకోవచ్చు.',
+      fairPayOk: 'స్థానిక న్యాయమైన రోజువారీ వేతనానికి సమానంగా లేదా ఎక్కువగా ఉంది. అంగీకరించగానే వేతనం లాక్ అవుతుంది.',
+      directionsTitle: 'సైట్ మార్గం & దూరం',
+      contactActionsTitle: 'సంప్రదించి పనిని అంగీకరించండి',
+      callDirectBtn: 'డైరెక్ట్ కాల్',
+      simCallBtn: 'సురక్షిత కాల్ ప్రీవ్యూ',
+      acceptLockBtn: 'అంగీకరించి వేతనం లాక్ చేయండి',
+      alreadyAcceptedBtn: 'అంగీకరించబడింది & లాక్ అయింది',
+      blockedAcceptNote: 'అధిక రిస్క్: అడ్వాన్స్ ఫీజు లేదా వెరిఫై చేయని యజమాని హెచ్చరిక.',
+    },
+    confirmed: {
+      backToJobs: 'అన్ని పనులు',
+      confirmedTitle: 'పని ఖరారైంది & వేతనం లాక్ అయింది!',
+      confirmedSubtitle: 'మీ రోజువారీ వేతనం KaamConnect న్యాయమైన వేతన రక్షణ ద్వారా సురక్షితంగా ఉంది.',
+      lockedWageBadge: (pay) => `₹${pay}/రోజుకు లాక్`,
+      passportUpdatedNote: (count, code) => `స్కిల్ పాస్‌పోర్ట్ (${code}) ${count} వెరిఫైడ్ పనులకు అప్‌డేట్ అయింది.`,
+      siteCheckInTitle: 'పని సైట్ హాజరు చెక్-ఇన్ (GPS + OTP)',
+      siteCheckInVerified: 'యజమాని ద్వారా సైట్‌లో వెరిఫై చేయబడింది',
+      siteCheckInCheckedIn: (otp, at) => `${at} కు చెక్-ఇన్ · OTP చెప్పండి: ${otp}`,
+      siteCheckInPending: 'పని సైట్‌కు చేరుకున్నప్పుడు GPS హాజరు నమోదు చేసి OTP పొందడానికి నొక్కండి.',
+      markReachedBtn: 'నేను సైట్‌కు చేరుకున్నాను (చెక్-ఇన్)',
+      upiTitle: 'రోజు చివరి UPI వేతన రసీదు',
+      upiPaidBadge: (txnId, amount, at) => `${at} కు UPI (${txnId}) ద్వారా ₹${amount} చెల్లించబడింది`,
+      upiUnpaidNote: (amount) => `₹${amount} చెల్లింపు పెండింగ్‌లో ఉంది. షిఫ్ట్ తర్వాత యజమాని UPI రసీదు నమోదు చేస్తారు.`,
+      wageGuardrailTitle: 'వేతన లాక్-ఇన్ & తగ్గింపు రక్షణ',
+      wageGuardrailDesc: 'యజమాని సైట్‌లో అంగీకరించిన రోజువారీ వేతనాన్ని తగ్గించడానికి ప్రయత్నిస్తే, వెంటనే ఫిర్యాదు చేసి ఖాతాను బ్యాన్ చేయవచ్చు.',
+      employerAttemptedAlert: (locked, attempted) =>
+        `హెచ్చరిక: యజమాని లాక్ వేతనాన్ని ₹${locked}/రోజు నుండి ₹${attempted}/రోజుకు తగ్గించడానికి ప్రయత్నించారు!`,
+      simulatePayCutBtn: 'వేతన కోత పరీక్షించండి',
+      fileComplaintBtn: 'ఫిర్యాదు చేసి యజమానిని బ్యాన్ చేయండి',
+      viewPassportBtn: 'స్కిల్ పాస్‌పోర్ట్ తెరవండి',
+      findMoreBtn: 'మరిన్ని పనులు చూడండి',
+    },
+    passport: {
+      verifiedTitle: 'వెరిఫైడ్ స్కిల్ పాస్‌పోర్ట్',
+      shareBtn: 'ప్రొఫైల్ షేర్ చేయండి',
+      downloadQrBtn: 'QR కార్డ్ డౌన్‌లోడ్',
+      editNameBtn: 'పేరు మార్చండి',
+      saveNameBtn: 'సేవ్ చేయండి',
+      cancelBtn: 'రద్దు',
+      verifiedJobsStat: 'వెరిఫైడ్ పనులు',
+      ratingStat: 'కార్మిక రేటింగ్',
+      verifiedEarningsStat: 'వెరిఫైడ్ సంపాదన',
+      skillsTitle: 'AI & సహచరులు వెరిఫై చేసిన నైపుణ్యాలు',
+      workPhotosTitle: 'వెరిఫైడ్ పని ఫోటో పోర్ట్‌ఫోలియో',
+      uploadPhotoBtn: 'ఫోటో అప్‌లోడ్ & AI వెరిఫై',
+      aiScoreLabel: (score) => `నాణ్యత స్కోర్: ${score}/100`,
+      inspectPhotoBtn: 'పరిశీలించండి',
+      workHistoryTitle: 'వెరిఫైడ్ పని & UPI చెల్లింపు చరిత్ర',
+      noHistory: 'అంగీకరించిన పనులు మరియు UPI చెల్లింపు రసీదులు ఇక్కడ కనిపిస్తాయి.',
+      employerReviewLabel: 'యజమాని సమీక్ష:',
+      upiReceiptLabel: (id) => `UPI రసీదు: ${id}`,
+    },
+    alerts: {
+      title: 'లైవ్ అలర్ట్‌లు & టీమ్ నియామకం',
+      subtitle: 'నేటి అత్యవసర షిఫ్ట్‌లు, టీమ్ పనులు & డైరెక్ట్ యజమాని ఆహ్వానాలు',
+      invitesTitle: 'డైరెక్ట్ యజమాని ఆహ్వానాలు',
+      noInvites: 'ఇంకా డైరెక్ట్ ఆహ్వానాలు లేవు. వెరిఫైడ్ పూల్ నుండి యజమానులు మిమ్మల్ని ఆహ్వానించగలరు.',
+      acceptInviteBtn: 'అంగీకరించి వేతనం లాక్ చేయండి',
+      declineInviteBtn: 'తిరస్కరించండి',
+      inviteStatusAccepted: 'అంగీకరించబడింది',
+      inviteStatusDeclined: 'తిరస్కరించబడింది',
+      urgentAlertBadge: 'అత్యవసర నేటి అలర్ట్',
+      urgentTitle: 'అత్యవసర MCB & షార్ట్-సర్క్యూట్ మరమ్మత్తు · కోత్రుడ్',
+      urgentDesc: 'వెరిఫైడ్ ఇంటి యజమానికి 1 గంటలో ఎలక్ట్రీషియన్ కావాలి · ₹950/రోజు లాక్.',
+      acceptUrgentBtn: 'అత్యవసర షిఫ్ట్ అంగీకరించండి',
+      skipBtn: 'వదిలివేయి',
+      urgentAcceptedNote: 'అత్యవసర షిఫ్ట్ ఖరారైంది! మీ ఖరారైన పని మరియు మార్గాన్ని చూడండి.',
+      teamHiringBadge: 'టీమ్ నియామకం (3 కార్మికులు)',
+      teamTitle: 'అపార్ట్‌మెంట్ రినోవేషన్ వైరింగ్ టీమ్ · బానేర్',
+      teamDesc: 'కాంట్రాక్టర్‌కు 4 రోజుల పాటు 3 వెరిఫైడ్ ఎలక్ట్రీషియన్లు/హెల్పర్లు కావాలి · ఒక్కొక్కరికి ₹900/రోజు.',
+      teamConfirmBtn: 'టీమ్ స్లాట్ ఖరారు చేయండి',
+      teamConfirmedNote: 'టీమ్ స్లాట్ ఖరారైంది! మీ స్థానం మరియు లాక్ రోజువారీ వేతనం రిజర్వ్ అయ్యాయి.',
+      complaintsHistoryTitle: 'నమోదైన ఫిర్యాదులు & బ్యాన్ అయిన యజమానులు',
+      noComplaints: 'సక్రియ వివాదాలు లేవు. ఏదైనా వేతన ఉల్లంఘన నివేదించబడితే ఇక్కడ కనిపిస్తుంది.',
+      bannedBadge: 'ఖాతా బ్యాన్',
+    },
+    modals: {
+      complaintTitle: 'వేతన ఫిర్యాదు చేసి యజమానిని బ్యాన్ చేయండి',
+      complaintSubtitle: (employer, pay) => `లాక్ వేతనం ₹${pay}/రోజు ఉల్లంఘించినందుకు ${employer} పై ఫిర్యాదు చేయండి`,
+      reasonLabel: 'ఫిర్యాదు కారణం',
+      reasonDefault: (locked, attempted) =>
+        attempted
+          ? `యజమాని లాక్ చేసిన రోజువారీ వేతనాన్ని ₹${locked} నుండి ₹${attempted} కు తగ్గించడానికి ప్రయత్నించారు`
+          : `యజమాని ₹${locked}/రోజు లాక్ వేతన ఒప్పందాన్ని ఉల్లంఘించారు`,
+      evidencePhotoLabel: 'ఐచ్ఛిక సాక్ష్య ఫోటో',
+      uploadEvidenceBtn: 'సైట్/చాట్ ఫోటో జోడించండి',
+      voiceNoteLabel: 'ఐచ్ఛిక వాయిస్ స్టేట్‌మెంట్',
+      recordVoiceBtn: 'వాయిస్ స్టేట్‌మెంట్ రికార్డ్ చేయండి',
+      recordingBtn: 'రికార్డ్ అవుతోంది...',
+      submitComplaintBtn: 'ఫిర్యాదు సమర్పించి యజమానిని బ్యాన్ చేయండి',
+      cancelBtn: 'రద్దు',
+      bannedTitle: 'యజమాని ఖాతా బ్యాన్ చేయబడింది',
+      bannedDesc: (employer) =>
+        `${employer} ను KaamConnect నుండి శాశ్వతంగా బ్యాన్ చేసి అన్ని కార్మిక జాబితాల నుండి తొలగించాము.`,
+      doneBtn: 'పూర్తయింది',
+      uploadTitle: 'Gemini Vision తో పని ఫోటో వెరిఫై చేయండి',
+      photoTitleLabel: 'పని వివరణ / శీర్షిక',
+      photoTitleDefault: '3-ఫేజ్ డిస్ట్రిబ్యూషన్ బోర్డ్ వైరింగ్',
+      photoLocLabel: 'పని ప్రాంతం / లొకేషన్',
+      photoLocDefault: 'కోత్రుడ్, పుణె',
+      tradeLabel: 'పని విభాగం',
+      selectImageLabel: 'పని ఫోటో ఎంచుకోండి',
+      verifyWithAiBtn: 'వెరిఫై చేసి పాస్‌పోర్ట్‌కు జోడించండి',
+      verifyingAiBtn: 'Gemini Vision విశ్లేషిస్తోంది...',
+      inspectTitle: 'వెరిఫైడ్ పని ఫోటో వివరాలు',
+      shareTitle: 'స్కిల్ పాస్‌పోర్ట్ షేర్ చేయండి',
+      shareDesc: 'మీ QR కోడ్ లేదా ప్రొఫైల్ లింక్‌ను ఇంటి యజమానులు మరియు కాంట్రాక్టర్లతో షేర్ చేయండి.',
+      copyLinkBtn: 'వెరిఫికేషన్ లింక్ కాపీ చేయండి',
+      copiedLinkBtn: 'కాపీ అయింది!',
+      reportedTitle: 'పని జాబితా రిపోర్ట్ చేయబడింది',
+      reportedDesc: (title) => `"${title}" భద్రతా సమీక్ష కోసం గుర్తించబడింది మరియు మీ ఫీడ్ నుండి దాచబడింది.`,
+      closeBtn: 'మూసివేయండి',
+    },
+  },
+  'mr-IN': {
+    chat: {
+      gpsBannerTitle: 'Google Maps वर 5 किमी परिघासाठी GPS चालू करा',
+      gpsBannerSubtitle: 'जवळची योग्य मजुरीची कामे आपोआप मिळवा, किंवा Skip करून तुमचा परिसर सांगा/लिहा.',
+      allowGpsBtn: 'GPS चालू करा (5 किमी)',
+      skipBtn: 'GPS वगळा',
+      gpsActiveBadge: (label, radiusText) => `केंद्र: ${label} · ${radiusText}`,
+      refreshJobsBtn: 'रिफ्रेश',
+      voiceBadge: 'आवाजाद्वारे काम शोध आणि AI सहाय्यक',
+      heroTitle: 'योग्य मजुरीचे काम मिळवण्यासाठी बोला किंवा टाइप करा',
+      heroSubtitle: 'तुमचे नाव, काम आणि परिसर सांगा — किंवा योग्य मजुरी, मालक पडताळणी आणि फोन नंबर विचारा.',
+      voiceActiveBadge: 'व्हॉइस गाईड सक्रिय',
+      heroMicPrompt: 'माईक दाबा आणि तुमच्या भाषेत बोला',
+      inputPlaceholder: 'उदा: "मी राजू, BTM Layout मध्ये इलेक्ट्रिशियन आहे" किंवा प्रश्न विचारा...',
+      findBtn: 'शोधा / विचारा',
+      listeningLabel: 'ऐकत आहे...',
+      quickPromptsTitle: 'एक-टॅप व्हॉइस प्रश्न वापरून पहा',
+      listeningBanner: 'ऐकत आहे... मराठी, हिंदी, कन्नड, तमिळ, तेलुगु किंवा इंग्रजीमध्ये बोला',
+      tapPromptLabel: 'आत्ताच',
+      noMatchesToast: 'थेट काम सापडले नाही — AI ने खाली उत्तर दिले आहे.',
+      resultsFoundLabel: (count) => `${count} जुळणारी कामे सापडली`,
+      viewAllMapBtn: 'नकाशावर सर्व पहा',
+      askAiLabel: 'KaamConnect AI',
+      aiSourceGemini: 'Gemini AI',
+      aiSourceLocal: 'त्वरित जुळणी',
+      extractedChipsPrefix: 'समजले:',
+      openMatchBtn: 'सर्वोत्तम काम पहा',
+      viewAllJobsBtn: 'कामे आणि नकाशा पहा',
+      voiceNotSupported: 'ब्राउझरमध्ये व्हॉइस ओळख उपलब्ध नाही — कृपया खाली टाइप करा.',
+      voiceError: 'स्पष्ट ऐकू आले नाही. कृपया टाइप करा किंवा पुन्हा प्रयत्न करा.',
+    },
+    jobs: {
+      title: 'जवळची कामे आणि Google नकाशा',
+      subtitle: (count, radiusText) => `${count} व्हेरिफाइड आणि खुली कामे (${radiusText})`,
+      allCityText: 'संपूर्ण शहर',
+      withinKmText: (km) => `${km} किमी आत`,
+      filterByTrade: 'कामाचा प्रकार',
+      allTrades: 'सर्व कामे',
+      cityLabel: 'शहर',
+      allCities: 'सर्व शहरे',
+      sortLabel: 'क्रम',
+      sortDistance: 'जवळचे प्रथम',
+      sortPayHigh: 'जास्त मजुरी',
+      sortFairFirst: 'योग्य दर प्रथम',
+      clearFilters: 'साफ करा',
+      activeFilterSummary: 'सक्रिय फिल्टर:',
+      noJobsWithinRadius: (radiusText) => `या फिल्टरमध्ये (${radiusText}) कोणतेही काम नाही.`,
+      noJobsAny: 'या फिल्टरशी जुळणारे कोणतेही काम नाही.',
+      expandRadiusBtn: 'संपूर्ण शहरात पहा',
+      resetFiltersBtn: 'फिल्टर रीसेट करा',
+      fairRateBadge: 'योग्य दर',
+      belowMarketBadge: 'बाजारापेक्षा कमी',
+      advanceFeeRisk: 'अ‍ॅडव्हान्स फी धोका',
+      verifiedEmployer: 'व्हेरिफाइड',
+      unverifiedEmployer: 'अनव्हेरिफाइड',
+      wageLockedBadge: 'मजुरी लॉक',
+      teamJobBadge: (count) => `${count} कामगारांची टीम`,
+      marketRateLabel: (rate) => `बाजार दर: ${rate}`,
+      callBtn: 'कॉल',
+      inspectTrustBtn: 'विश्वास आणि मजुरी तपासा',
+      acceptedStatus: 'स्वीकारले',
+      reportedStatus: 'तक्रार नोंदवली',
+      bannedStatus: 'बॅन',
+    },
+    trust: {
+      backToJobs: 'कामांकडे परत जा',
+      safetyAlertTitle: 'सुरक्षा इशारा: धोक्याचे संकेत आढळले',
+      safetyAlertSubtitle: 'माहिती देण्यापूर्वी किंवा कामाच्या ठिकाणी जाण्यापूर्वी हे मुद्दे काळजीपूर्वक वाचा.',
+      advanceFeeFlag: 'अ‍ॅडव्हान्स किंवा नोंदणी फी मागतो (फसवणुकीचा धोका)',
+      belowMarketFlag: 'दैनिक मजुरी स्थानिक बाजार दरापेक्षा कमी आहे',
+      unverifiedFlag: 'मालकाची ओळख आणि पेमेंट इतिहास तपासलेला नाही',
+      reportListingBtn: 'संशयास्पद काम रिपोर्ट करा',
+      alreadyReported: 'तक्रार नोंदवली आहे',
+      employerTrustTitle: 'मालक पडताळणी आणि विश्वास तपासणी',
+      trustScoreLabel: 'विश्वास गुण',
+      verifiedJobsCount: (n) => `${n} यशस्वी पेमेंट्स`,
+      memberSince: (year) => `${year} पासून सदस्य`,
+      verificationMethodLabel: 'पडताळणी पद्धत',
+      documentCheckLabel: 'दस्तऐवज / KYC तपासणी',
+      disputeHistoryLabel: 'वाद इतिहास',
+      safetyChecklistTitle: 'सुरक्षा आणि योग्य मजुरी तपासण्या',
+      wageComparisonTitle: 'योग्य मजुरी तुलना',
+      offeredDailyPay: 'दिलेली दैनिक मजुरी',
+      marketBenchmark: 'स्थानिक योग्य दर',
+      belowMarketWarn: 'ही मजुरी स्थानिक दरापेक्षा कमी आहे. तुम्ही बोलणी करू शकता किंवा योग्य दराचे काम निवडू शकता.',
+      fairPayOk: 'स्थानिक योग्य दैनिक मजुरीइतकी किंवा जास्त आहे. स्वीकारल्यावर मजुरी लॉक होईल.',
+      directionsTitle: 'कामाच्या ठिकाणाचा मार्ग आणि अंतर',
+      contactActionsTitle: 'संपर्क साधा आणि काम स्वीकारा',
+      callDirectBtn: 'थेट कॉल',
+      simCallBtn: 'सुरक्षित कॉल प्रीव्ह्यू',
+      acceptLockBtn: 'स्वीकारा आणि मजुरी लॉक करा',
+      alreadyAcceptedBtn: 'स्वीकारले आणि लॉक झाले',
+      blockedAcceptNote: 'उच्च धोका: अ‍ॅडव्हान्स फी किंवा अनव्हेरिफाइड मालक इशारा.',
+    },
+    confirmed: {
+      backToJobs: 'सर्व कामे',
+      confirmedTitle: 'काम निश्चित झाले आणि मजुरी लॉक झाली!',
+      confirmedSubtitle: 'तुमची दैनिक मजुरी KaamConnect योग्य मजुरी सुरक्षेने सुरक्षित आहे.',
+      lockedWageBadge: (pay) => `₹${pay}/दिवस लॉक`,
+      passportUpdatedNote: (count, code) => `स्किल पासपोर्ट (${code}) आता ${count} सत्यापित कामांवर अपडेट झाला आहे.`,
+      siteCheckInTitle: 'कामाच्या ठिकाणी उपस्थिती चेक-इन (GPS + OTP)',
+      siteCheckInVerified: 'मालकाने कामाच्या ठिकाणी तपासले',
+      siteCheckInCheckedIn: (otp, at) => `${at} वाजता चेक-इन · OTP सांगा: ${otp}`,
+      siteCheckInPending: 'कामाच्या ठिकाणी पोहोचल्यावर GPS उपस्थिती नोंदवण्यासाठी आणि OTP मिळवण्यासाठी दाबा.',
+      markReachedBtn: 'मी कामाच्या ठिकाणी पोहोचलो (चेक-इन)',
+      upiTitle: 'दिवसअखेरची UPI मजुरी पावती',
+      upiPaidBadge: (txnId, amount, at) => `${at} वाजता UPI (${txnId}) द्वारे ₹${amount} मिळाले`,
+      upiUnpaidNote: (amount) => `₹${amount} पेमेंट प्रलंबित आहे. काम पूर्ण झाल्यावर मालक UPI पावती नोंदवेल.`,
+      wageGuardrailTitle: 'मजुरी लॉक-इन आणि कपात सुरक्षा',
+      wageGuardrailDesc: 'मालकाने ठरवलेली दैनिक मजुरी कमी करण्याचा प्रयत्न केल्यास, तात्काळ तक्रार नोंदवून त्यांचे खाते बॅन करा.',
+      employerAttemptedAlert: (locked, attempted) =>
+        `इशारा: मालकाने लॉक केलेली मजुरी ₹${locked}/दिवसावरून ₹${attempted}/दिवस करण्याची कोशिश केली!`,
+      simulatePayCutBtn: 'मजुरी कपात चाचणी पहा',
+      fileComplaintBtn: 'तक्रार नोंदवा आणि मालकाला बॅन करा',
+      viewPassportBtn: 'स्किल पासपोर्ट उघडा',
+      findMoreBtn: 'आणखी कामे पहा',
+    },
+    passport: {
+      verifiedTitle: 'व्हेरिफाइड स्किल पासपोर्ट',
+      shareBtn: 'प्रोफाइल शेअर करा',
+      downloadQrBtn: 'QR कार्ड डाउनलोड करा',
+      editNameBtn: 'नाव बदला',
+      saveNameBtn: 'सेव्ह करा',
+      cancelBtn: 'रद्द करा',
+      verifiedJobsStat: 'सत्यापित कामे',
+      ratingStat: 'कामगार रेटिंग',
+      verifiedEarningsStat: 'सत्यापित कमाई',
+      skillsTitle: 'AI आणि सहकारी-सत्यापित कौशल्ये',
+      workPhotosTitle: 'सत्यापित कामाचे फोटो पोर्टफोलिओ',
+      uploadPhotoBtn: 'फोटो अपलोड आणि AI पडताळणी',
+      aiScoreLabel: (score) => `गुणवत्ता गुण: ${score}/100`,
+      inspectPhotoBtn: 'तपासा',
+      workHistoryTitle: 'सत्यापित काम आणि UPI पेमेंट इतिहास',
+      noHistory: 'स्वीकारलेली कामे आणि UPI पेमेंट पावत्या येथे दिसतील.',
+      employerReviewLabel: 'मालकाचा अभिप्राय:',
+      upiReceiptLabel: (id) => `UPI पावती: ${id}`,
+    },
+    alerts: {
+      title: 'लाइव्ह अलर्ट आणि टीम भरती',
+      subtitle: 'आजची तातडीची कामे, टीम कामगार विनंत्या आणि थेट मालक निमंत्रणे',
+      invitesTitle: 'थेट मालक निमंत्रणे',
+      noInvites: 'अद्याप थेट निमंत्रणे नाहीत. व्हेरिफाइड यादीतून मालक तुम्हाला आमंत्रित करू शकतात.',
+      acceptInviteBtn: 'स्वीकारा आणि मजुरी लॉक करा',
+      declineInviteBtn: 'नकार द्या',
+      inviteStatusAccepted: 'स्वीकारले',
+      inviteStatusDeclined: 'नाकारले',
+      urgentAlertBadge: 'तातडीचा आजचा अलर्ट',
+      urgentTitle: 'तातडीची MCB आणि शॉर्ट-सर्किट दुरुस्ती · कोथरूड',
+      urgentDesc: 'व्हेरिफाइड घरमालकाला 1 तासात इलेक्ट्रिशियन हवा आहे · ₹950/दिवस लॉक.',
+      acceptUrgentBtn: 'तातडीची शिफ्ट स्वीकारा',
+      skipBtn: 'वगळा',
+      urgentAcceptedNote: 'तातडीची शिफ्ट निश्चित झाली! तुमचे निश्चित काम आणि मार्ग पहा.',
+      teamHiringBadge: 'टीम भरती (3 कामगार)',
+      teamTitle: 'अपार्टमेंट नूतनीकरण वायरिंग टीम · बाणेर',
+      teamDesc: 'कंत्राटदाराला 4 दिवसांसाठी 3 व्हेरिफाइड इलेक्ट्रिशियन/हेल्पर हवे आहेत · प्रत्येकी ₹900/दिवस.',
+      teamConfirmBtn: 'टीम स्लॉट निश्चित करा',
+      teamConfirmedNote: 'टीम स्लॉट निश्चित झाला! तुमची जागा आणि लॉक दैनिक मजुरी राखीव आहे.',
+      complaintsHistoryTitle: 'नोंदवलेल्या मजुरी तक्रारी आणि बॅन मालक',
+      noComplaints: 'सक्रिय वाद नाहीत. नोंदवलेले मजुरी उल्लंघन येथे दिसेल.',
+      bannedBadge: 'खाते बॅन',
+    },
+    modals: {
+      complaintTitle: 'मजुरी तक्रार नोंदवा आणि मालकाला बॅन करा',
+      complaintSubtitle: (employer, pay) => `लॉक मजुरी ₹${pay}/दिवस उल्लंघनासाठी ${employer} विरुद्ध तक्रार करा`,
+      reasonLabel: 'तक्रारीचे कारण',
+      reasonDefault: (locked, attempted) =>
+        attempted
+          ? `मालकाने लॉक केलेली दैनिक मजुरी ₹${locked} वरून ₹${attempted} करण्याची कोशिश केली`
+          : `मालकाने ₹${locked}/दिवस लॉक मजुरी कराराचे उल्लंघन केले`,
+      evidencePhotoLabel: 'पर्यायी पुरावा फोटो',
+      uploadEvidenceBtn: 'साइट/चॅट फोटो जोडा',
+      voiceNoteLabel: 'पर्यायी आवाज निवेदन',
+      recordVoiceBtn: 'आवाज निवेदन रेकॉर्ड करा',
+      recordingBtn: 'रेकॉर्ड होत आहे...',
+      submitComplaintBtn: 'तक्रार नोंदवा आणि मालकाला बॅन करा',
+      cancelBtn: 'रद्द करा',
+      bannedTitle: 'मालकाचे खाते बॅन झाले',
+      bannedDesc: (employer) =>
+        `${employer} यांना KaamConnect वरून कायमचे बॅन करण्यात आले आहे आणि सर्व कामगार याद्यांमधून काढून टाकले आहे.`,
+      doneBtn: 'पूर्ण झाले',
+      uploadTitle: 'Gemini Vision ने कामाचा फोटो तपासा',
+      photoTitleLabel: 'कामाचे वर्णन / शीर्षक',
+      photoTitleDefault: '3-फेज डिस्ट्रिब्युशन बोर्ड वायरिंग',
+      photoLocLabel: 'कामाचे ठिकाण / परिसर',
+      photoLocDefault: 'कोथरूड, पुणे',
+      tradeLabel: 'कामाचा प्रकार',
+      selectImageLabel: 'कामाचा फोटो निवडा',
+      verifyWithAiBtn: 'तपासा आणि पासपोर्टमध्ये जोडा',
+      verifyingAiBtn: 'Gemini Vision तपासत आहे...',
+      inspectTitle: 'सत्यापित कामाच्या फोटोचा तपशील',
+      shareTitle: 'स्किल पासपोर्ट शेअर करा',
+      shareDesc: 'तुमचा QR कोड किंवा प्रोफाइल लिंक घरमालक आणि कंत्राटदारांसोबत शेअर करा.',
+      copyLinkBtn: 'पडताळणी लिंक कॉपी करा',
+      copiedLinkBtn: 'कॉपी झाले!',
+      reportedTitle: 'काम सूचीबद्दल तक्रार नोंदवली',
+      reportedDesc: (title) => `"${title}" सुरक्षिततेच्या तपासणीसाठी चिन्हांकित करून तुमच्या यादीतून लपवले आहे.`,
+      closeBtn: 'बंद करा',
+    },
+  },
+};

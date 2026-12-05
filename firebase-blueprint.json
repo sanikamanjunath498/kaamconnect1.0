@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated KaamConnect user account with active workspace role and linked Skill Passport code.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["worker", "employer"] },
+        "passportCode": { "type": "string", "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-#]+$" },
+        "preferredLanguage": { "type": "string", "enum": ["en-IN", "hi-IN", "kn-IN", "ta-IN", "te-IN", "mr-IN"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "passportCode", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "WorkerPassport": {
+      "title": "WorkerPassport",
+      "description": "Private persisted Skill Passport metrics and profile details owned by a worker.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "passportCode": { "type": "string", "maxLength": 24 },
+        "trade": { "type": "string", "enum": ["Electrician", "Plumber", "Painter", "Mason", "Helper"] },
+        "area": { "type": "string", "maxLength": 100 },
+        "experience": { "type": "string", "maxLength": 40 },
+        "rating": { "type": "number" },
+        "verifiedJobs": { "type": "number" },
+        "totalVerifiedEarnings": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "name", "passportCode", "trade", "area", "experience", "rating", "verifiedJobs", "totalVerifiedEarnings", "updatedAt"]
+    },
+    "WorkPhotoRecord": {
+      "title": "WorkPhotoRecord",
+      "description": "Gemini Vision AI-verified work photo metadata attached to a worker's Skill Passport.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "trade": { "type": "string", "enum": ["Electrician", "Plumber", "Painter", "Mason", "Helper"] },
+        "confidence": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "safetyScore": { "type": "number" },
+        "verifiedBadge": { "type": "string", "maxLength": 80 },
+        "svgType": { "type": "string", "enum": ["db", "fan", "switch", "led"] },
+        "photoSource": { "type": "string", "enum": ["gemini-vision", "sample", "local-fallback"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "location", "trade", "confidence", "notes", "safetyScore", "verifiedBadge", "svgType", "photoSource", "createdAt"]
+    },
+    "WorkHistoryRecord": {
+      "title": "WorkHistoryRecord",
+      "description": "Immutable/verified work history entry with locked daily rate and UPI receipt reference.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "maxLength": 120 },
+        "employerName": { "type": "string", "maxLength": 80 },
+        "area": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 60 },
+        "trade": { "type": "string", "enum": ["Electrician", "Plumber", "Painter", "Mason", "Helper"] },
+        "dateLabel": { "type": "string", "maxLength": 40 },
+        "duration": { "type": "string", "maxLength": 40 },
+        "lockedDailyPay": { "type": "number" },
+        "totalEarnings": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["Paid via UPI", "Wage Locked"] },
+        "upiReceiptId": { "type": "string", "maxLength": 64 },
+        "employerRating": { "type": "number" },
+        "employerReview": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "jobId", "jobTitle", "employerName", "area", "city", "trade", "dateLabel", "duration", "lockedDailyPay", "totalEarnings", "paymentStatus", "createdAt"]
+    },
+    "PublicPassport": {
+      "title": "PublicPassport",
+      "description": "Non-PII shareable Skill Passport card exposed for QR code inspection by homeowners and contractors.",
+      "type": "object",
+      "properties": {
+        "passportCode": { "type": "string", "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "trade": { "type": "string", "enum": ["Electrician", "Plumber", "Painter", "Mason", "Helper"] },
+        "area": { "type": "string", "maxLength": 100 },
+        "experience": { "type": "string", "maxLength": 40 },
+        "rating": { "type": "number" },
+        "verifiedJobs": { "type": "number" },
+        "totalVerifiedEarnings": { "type": "number" },
+        "verifiedPhotosCount": { "type": "number" },
+        "topBadge": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["passportCode", "ownerUid", "name", "trade", "area", "experience", "rating", "verifiedJobs", "totalVerifiedEarnings", "verifiedPhotosCount", "updatedAt"]
+    },
+    "JobPost": {
+      "title": "JobPost",
+      "description": "Live KaamConnect job posting with wage-lock protection, site check-in OTP/GPS verification, and UPI receipt state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "trade": { "type": "string", "enum": ["Electrician", "Plumber", "Painter", "Mason", "Helper"] },
+        "city": { "type": "string", "maxLength": 60 },
+        "area": { "type": "string", "maxLength": 80 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "pay": { "type": "number" },
+        "payLabel": { "type": "string", "maxLength": 40 },
+        "marketRate": { "type": "string", "maxLength": 60 },
+        "wageStatus": { "type": "string", "enum": ["Fair rate", "Below market"] },
+        "isFair": { "type": "boolean" },
+        "timing": { "type": "string", "maxLength": 60 },
+        "duration": { "type": "string", "maxLength": 40 },
+        "crewSize": { "type": "number" },
+        "subMode": { "type": "string", "enum": ["homeowner", "contractor"] },
+        "verificationTag": { "type": "string", "maxLength": 80 },
+        "asksAdvanceFee": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Open", "Accepted", "Reported", "Banned"] },
+        "wageLocked": { "type": "boolean" },
+        "lockedPay": { "type": "number" },
+        "employerAttemptedPayChange": { "type": "number" },
+        "employerName": { "type": "string", "maxLength": 80 },
+        "employerVerified": { "type": "boolean" },
+        "employerRating": { "type": "number" },
+        "employerJobsPosted": { "type": "number" },
+        "employerMemberSince": { "type": "string", "maxLength": 40 },
+        "employerVerificationMethod": { "type": "string", "maxLength": 120 },
+        "employerDocVerified": { "type": "boolean" },
+        "employerDocLabel": { "type": "string", "maxLength": 120 },
+        "employerTrustScore": { "type": "number" },
+        "employerDisputeCount": { "type": "number" },
+        "acceptedWorkerUid": { "type": "string", "maxLength": 128 },
+        "acceptedWorkerName": { "type": "string", "maxLength": 80 },
+        "acceptedWorkerPassport": { "type": "string", "maxLength": 24 },
+        "acceptedWorkerRating": { "type": "number" },
+        "acceptedAtLabel": { "type": "string", "maxLength": 40 },
+        "siteCheckInStatus": { "type": "string", "enum": ["Pending", "Checked-In", "Verified"] },
+        "siteCheckInOtp": { "type": "string", "maxLength": 12 },
+        "siteCheckInTime": { "type": "string", "maxLength": 40 },
+        "siteCheckInDistanceM": { "type": "number" },
+        "upiPaymentStatus": { "type": "string", "enum": ["Unpaid", "Paid"] },
+        "upiTxnId": { "type": "string", "maxLength": 64 },
+        "upiAmountPaid": { "type": "number" },
+        "upiPaidAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerUid", "title", "trade", "city", "area", "lat", "lng", "pay", "payLabel",
+        "marketRate", "wageStatus", "isFair", "timing", "duration", "crewSize", "subMode",
+        "verificationTag", "asksAdvanceFee", "status", "employerName", "employerVerified",
+        "employerRating", "employerJobsPosted", "employerMemberSince", "createdAt", "updatedAt"
+      ]
+    },
+    "JobMessage": {
+      "title": "JobMessage",
+      "description": "Multilingual worker-employer chat message within a job thread with per-language translations.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "senderRole": { "type": "string", "enum": ["worker", "employer"] },
+        "originalText": { "type": "string", "maxLength": 600 },
+        "sourceLang": { "type": "string", "enum": ["en-IN", "hi-IN", "kn-IN", "ta-IN", "te-IN", "mr-IN"] },
+        "translations": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "senderUid", "senderName", "senderRole", "originalText", "sourceLang", "translations", "createdAt"]
+    },
+    "EmployerComplaintRecord": {
+      "title": "EmployerComplaintRecord",
+      "description": "Immutable complaint filed by a worker when an employer tampers with locked wages.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "maxLength": 120 },
+        "employerName": { "type": "string", "maxLength": 80 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "lockedPay": { "type": "number" },
+        "attemptedPay": { "type": "number" },
+        "evidencePhotoName": { "type": "string", "maxLength": 120 },
+        "evidenceVoiceLabel": { "type": "string", "maxLength": 120 },
+        "resolution": { "type": "string", "enum": ["Employer Account Banned"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "jobId", "jobTitle", "employerName", "reason", "lockedPay", "resolution", "createdAt"]
+    },
+    "BannedEmployerRecord": {
+      "title": "BannedEmployerRecord",
+      "description": "Persistent blocklist record preventing banned employers from returning after refresh.",
+      "type": "object",
+      "properties": {
+        "employerKey": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerName": { "type": "string", "maxLength": 80 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "reportedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employerKey", "employerName", "reason", "reportedByUid", "jobId", "createdAt"]
+    },
+    "JobInviteRecord": {
+      "title": "JobInviteRecord",
+      "description": "Direct job invite sent by an employer to a verified worker.",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "maxLength": 120 },
+        "trade": { "type": "string", "enum": ["Electrician", "Plumber", "Painter", "Mason", "Helper"] },
+        "employerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employerName": { "type": "string", "maxLength": 80 },
+        "workerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workerName": { "type": "string", "maxLength": 80 },
+        "workerPassportCode": { "type": "string", "maxLength": 24 },
+        "area": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 60 },
+        "lockedPay": { "type": "number" },
+        "timing": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "jobTitle", "trade", "employerUid", "employerName", "workerId", "workerName", "workerPassportCode", "area", "city", "lockedPay", "timing", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account documents indexed by Firebase Auth UID."
+    },
+    "/workers/{userId}": {
+      "schema": { "$ref": "#/entities/WorkerPassport" },
+      "description": "Worker Skill Passport stats owned by the authenticated user."
+    },
+    "/workers/{userId}/workPhotos/{photoId}": {
+      "schema": { "$ref": "#/entities/WorkPhotoRecord" },
+      "description": "AI-verified work photo metadata under the worker's Skill Passport."
+    },
+    "/workers/{userId}/workHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/WorkHistoryRecord" },
+      "description": "Verified work history and UPI wage receipt records for a worker."
+    },
+    "/publicPassports/{passportCode}": {
+      "schema": { "$ref": "#/entities/PublicPassport" },
+      "description": "Non-PII Skill Passport card document inspected via QR code scan."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobPost" },
+      "description": "Shared job postings with wage-lock, site check-in, and UPI receipt fields."
+    },
+    "/jobs/{jobId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/JobMessage" },
+      "description": "Translated Worker-Employer chat messages scoped to a job."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/EmployerComplaintRecord" },
+      "description": "Filed wage-tampering complaints."
+    },
+    "/bannedEmployers/{employerKey}": {
+      "schema": { "$ref": "#/entities/BannedEmployerRecord" },
+      "description": "Persistent blocklist of banned employer accounts."
+    },
+    "/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/JobInviteRecord" },
+      "description": "Direct job invites sent by employers to verified workers."
+    }
+  }
+}
